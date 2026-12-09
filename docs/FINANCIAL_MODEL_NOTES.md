@@ -8,14 +8,9 @@ v0.4.3 is a visual-formatting revision of the workbook. This document does not c
 
 ## Scenario interpretation
 
-From M01 to M12:
-- Net revenue rises from approximately $336.8k to $392.5k (**+16.5%**).
-- Operating profit rises from approximately $19.7k to $20.3k (**+3.2%**).
-- Operating margin moves from approximately 5.85% to 5.18% (**−0.67 percentage points**).
+The workbook scenario moves from approximately $336.8k to $392.5k in net revenue (+16.5%), while operating margin moves from approximately 5.85% to 5.18% (−0.67 percentage points). These values are workbook calibration inputs.
 
-This is weakening **quality of growth**: profit growth trails revenue growth and margin compresses. Revenue and absolute operating profit do not decline in this scenario.
-
-The operating-margin reference is 3%–6%. M03 is approximately 6.02%, slightly above the upper reference; the remaining 11 months are inside it. This is a diagnostic reference, not a constraint.
+A separate seeded event-level dataset has now been generated for SQL practice. Its first run produces approximately +16.9% net revenue growth, −7.3% operating-profit growth and −0.52 percentage points of operating-margin movement. The detailed source model is not yet reconciled line by line to the workbook P&L; do not combine the two sets of figures as if they were one ledger.
 
 ## Revenue definitions
 
@@ -34,18 +29,9 @@ For event-level reporting, revenue is recognized on successful delivery. Orders 
 4. Contribution after paid marketing less CRM direct costs and fixed operating costs = operating profit under this case definition.
 5. Operating margin = operating profit / total net revenue.
 
-COGS is modeled using a varying monthly rate around a 48% calibration anchor. In the event-level model, reconstruct COGS from order-item quantities and historical unit-cost snapshots.
-
 ## Delivery cost
 
-Delivery operating cost in the current scenario is a **percentage-of-revenue placeholder**. It is not courier payroll, an hourly-rate proxy or a source-level sum of delivery events. Do not divide it by paid courier hours to infer an hourly wage.
-
-The future source model must distinguish:
-- Third-party fees from deliveries assigned to external partners.
-- In-house courier payroll from courier-monthly records.
-- Other direct delivery costs, where supported.
-
-Do not charge both third-party fees and in-house payroll to the same delivery. Do not duplicate courier payroll in fixed costs.
+Delivery operating cost in the workbook is a percentage-of-revenue placeholder. In the event-level source model, reconstruct it from third-party fees, other direct delivery costs and in-house courier payroll. Do not count third-party fees and in-house payroll against the same delivery. Courier payroll is excluded from fixed costs.
 
 ## Refunds, returns and compensation
 
@@ -56,28 +42,13 @@ Do not charge both third-party fees and in-house payroll to the same delivery. D
 
 ## Paid acquisition and CRM
 
-- total_new_customers: distinct new customers from all acquisition sources.
-- paid_first_touch_new_customers: distinct new customers assigned to paid first touch.
+- `total_new_customers`: distinct new customers from all acquisition sources.
+- `paid_first_touch_new_customers`: distinct new customers assigned to paid first touch.
 - Paid new-customer CAC = paid media spend / paid first-touch new customers.
 - CRM and organic acquisition are excluded from paid CAC.
-
-Campaign-month paid customer counts are synthetic allocations, not yet validated against customer-level IDs. Validate unique first-touch assignment when source events are generated.
-
-**ROAS** is order-attributed net revenue / campaign spend. It measures revenue efficiency, not profit.
-
-**Contribution-based ROMI** requires contribution allocated to orders credited to a campaign under the selected attribution model. Do not use total company contribution as a shortcut.
-
-## Calibration anchors
-
-- COGS: 48% of net merchandise revenue.
-- Delivery operating costs: 9% of net revenue.
-- Paid acquisition: 5% of net revenue.
-- Operating-margin reference: 3%–6% of net revenue.
-
-Percentage assumptions are stored as decimal fractions and displayed as percentages (for example, 0.48 displays as 48%). These are design anchors, not hard constraints.
+- ROAS is attributed net revenue / campaign spend; it is not a profit metric.
+- Contribution-based ROMI requires contribution allocated to orders credited to a campaign under the selected attribution model.
 
 ## Reconciliation and limitations
 
-Monthly campaign spend reconciles to paid media in the scenario P&L. Paid CAC uses a separate paid first-touch denominator. Delivery inputs are illustrative aggregates and do not expose the exact delivery-model split or intervention date. The final model must reconcile generated orders, order items, refunds, returns, deliveries, payroll, paid media, CRM and fixed costs to monthly financial totals.
-
-No event-level source data has been generated or validated yet. Scenario metrics must not be presented as event-level analytical findings.
+The current workbook and event-level dataset are separate synthetic artifacts. The event-level generator is designed for analysis practice and operational consistency; a formal reconciliation to every workbook P&L line remains a next-stage task. Do not describe the workbook scenario values as event-level results or vice versa.
