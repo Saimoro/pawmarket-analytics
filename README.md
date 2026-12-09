@@ -18,7 +18,7 @@ The project now includes:
 - PostgreSQL analysis queries for financial performance, acquisition, retention and delivery.
 - A compact linked preview dataset in `data/sample/`.
 
-The current workbook remains [PawMarket_Project_Kickoff_v0.4.3.xlsx](PawMarket_Project_Kickoff_v0.4.3.xlsx). Its monthly P&L is a scenario prototype; the event-level data is a separate detailed synthetic realization and is not claimed to reconcile exactly to every workbook line.
+The current workbook is [PawMarket_Project_Kickoff_v0.5.0.xlsx](PawMarket_Project_Kickoff_v0.5.0.xlsx). Version 0.5.0 adds the **Event-level Findings** sheet with an executive summary, M01-to-M12 KPI comparison, interpretation of the synthetic results and recommended next analysis. The original monthly P&L and dashboards remain scenario prototypes; the event-level data is a separate detailed synthetic realization and is not claimed to reconcile exactly to every workbook line.
 
 ## Key Findings
 
