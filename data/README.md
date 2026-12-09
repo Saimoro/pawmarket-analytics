@@ -1,41 +1,55 @@
 # Synthetic source data
 
-This directory will contain event-level synthetic CSV source tables and reproducible generation scripts.
+The repository includes a compact linked preview under `data/sample/`. The full deterministic 12-month dataset is generated locally by `scripts/generate_data.py`.
 
-**Current status:** source generation has not started. No CSV datasets or generator are published yet.
+## Generate the full dataset
 
-## Planned source tables
+From the repository root:
 
-The final table list and exact columns must match the approved workbook Data Model and Data Dictionary. Current planned entities include:
+```bash
+pip install -r requirements.txt
+python scripts/generate_data.py --output-dir data/generated --seed 20261209
+```
 
-- Customers and products.
-- Orders and order items.
-- Deliveries and couriers, including courier-monthly paid hours and payroll.
-- Refunds, physical returns and incremental customer compensations.
-- Marketing campaigns, campaign spend and customer/order attribution.
-- CRM activity and fixed operating costs where required by the financial model.
+The generator writes 15 CSV source tables and `qa_checks.csv`. The full seed run used for the README findings contains 42,608 orders, 13,788 customers and approximately 105k order-item rows. The compact checked-in sample is for schema inspection and quick SQL testing only; it is not the source of the headline findings.
 
-The six-table list often used for a quick demo (customers, orders, order_items, deliveries, couriers and marketing_spend) is not sufficient by itself to reconstruct every financial metric in this case.
+## Source table inventory
 
-## Generation contract
+| Table | Grain | Purpose |
+|---|---|---|
+| customers | One row per customer | First-touch acquisition and cohort date |
+| orders | One row per order | Order lifecycle, shipping revenue and order-level variable costs |
+| order_items | One row per order line | Merchandise sales, discounts and historical COGS |
+| products | One row per SKU | Product catalogue and category |
+| deliveries | One final outcome per order | Delivery model, SLA, outcome and third-party fee |
+| couriers | One row per in-house courier | Workforce roster |
+| courier_monthly | One row per courier per month | Paid hours, hourly rate, overtime, bonus and payroll |
+| refunds | One row per refund event | Merchandise and shipping refunds |
+| returns | One row per return event / order line | Returned units and restockable COGS credit |
+| compensations | One row per goodwill event | Incremental customer-recovery cost |
+| fixed_costs | One row per cost category per month | Fixed operating expenses; courier payroll excluded |
+| campaigns | One row per campaign | Paid acquisition and CRM campaign metadata |
+| marketing_spend | One row per paid campaign per day | Spend, impressions and clicks |
+| crm_activity | One row per CRM campaign per day | Sends, delivery, opens, clicks and direct cost |
+| order_attribution | One selected touch per order | Single-touch campaign/channel attribution for ROAS and ROMI |
 
-Before publishing data, the generator must:
+## Data rules
 
-1. Use a fixed random seed and document the generation parameters.
-2. Respect each table's documented grain, primary key and foreign keys.
-3. Generate coherent order lifecycles and timestamps.
-4. Keep order status, payment state, delivery outcome and revenue-recognition rules consistent.
-5. Recognize revenue on successful delivery; assign orders, revenue and delivery activity to their respective event dates.
-6. Keep third-party delivery fees and in-house courier payroll mutually exclusive for each delivery.
-7. Keep refunds, physical returns and customer compensation as separate events.
-8. Enforce one valid first-touch acquisition assignment per customer; campaign attribution for orders must follow a documented model.
-9. Reconcile source-level amounts to monthly financial aggregates.
-10. Include automated checks for uniqueness, referential integrity, event chronology and allowed status combinations.
+- All records are fictional and use USD.
+- Revenue is recognized on successful delivery (`deliveries.actual_datetime`).
+- Orders are counted by creation date; revenue by successful-delivery date; delivery operations by their event timestamps.
+- `orders.order_status` and `deliveries.delivery_status` must agree.
+- A delivery has one final outcome per order. Failed attempts are not successful deliveries.
+- Third-party fees are stored on third-party deliveries only. In-house courier payroll is stored in `courier_monthly`; do not charge both to the same delivery.
+- Refunds, physical returns and customer compensation are separate events.
+- Paid CAC uses customers with a paid first-touch channel. CRM and organic customers are excluded.
+- ROAS attribution is separate from first-touch acquisition CAC.
+- Aggregate one-to-many facts before joining to avoid fan-out.
 
-## Public/private boundary
+## Quality checks
 
-All records must be fictional and contain no real personal data. Private ground truth (including any planted intervention timing or intended causal pattern) must remain outside this public directory. Public data should support a fair investigation without exposing the answer in advance.
+The generator writes `qa_checks.csv` with checks for primary keys, foreign keys, delivery status/timestamp consistency, attribution uniqueness, delivery-cost exclusivity and non-negative costs. The script exits with an error if any check fails.
 
-## Planned outputs
+## Sample files
 
-CSV files will be added only after the schema and business rules are approved and the generated records pass QA. A generator script and requirements file will document how to reproduce them.
+`data/sample/` contains a small, linked preview of all 15 tables. Use it to inspect columns and test basic joins. For cohort, channel and operational analysis, generate the full dataset first.
