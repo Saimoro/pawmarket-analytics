@@ -341,3 +341,24 @@ SELECT month_start,net_revenue,
        delivery_cost,delivery_cost-LAG(delivery_cost) OVER(ORDER BY month_start) delivery_cost_change,
        on_time_rate,on_time_rate-LAG(on_time_rate) OVER(ORDER BY month_start) on_time_change
 FROM trend ORDER BY month_start;
+
+
+-- 13. Identify each customer's first successful purchase with ROW_NUMBER().
+-- This event-level result is the source-of-truth cohort start for retention analysis.
+WITH ranked_purchases AS (
+  SELECT
+    o.customer_id,
+    o.order_id,
+    d.actual_datetime AS first_successful_delivery_at,
+    ROW_NUMBER() OVER (
+      PARTITION BY o.customer_id
+      ORDER BY d.actual_datetime, o.order_id
+    ) AS purchase_rank
+  FROM orders o
+  JOIN deliveries d USING(order_id)
+  WHERE d.delivery_status='delivered'
+)
+SELECT customer_id,order_id,first_successful_delivery_at
+FROM ranked_purchases
+WHERE purchase_rank=1
+ORDER BY first_successful_delivery_at,customer_id;
