@@ -1,0 +1,3 @@
+campaign_id,campaign_name,campaign_type,channel,objective,start_date,end_date
+PAID-01-1,Paid Search Campaign 1,paid_acquisition,Paid Search,acquisition,2025-01-01,2025-12-31
+CRM-EMAIL-01,Lifecycle Email,crm_retention,Email,repeat_purchase,2025-01-01,2025-12-31

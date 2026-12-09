@@ -1,0 +1,2 @@
+compensation_id,order_id,compensation_datetime,compensation_type,compensation_amount_usd,compensation_reason
+CP000001,O000001,2025-01-04 12:00:00,goodwill_cash,8.00,late_delivery

@@ -1,0 +1,2 @@
+order_item_id,order_id,sku,quantity,unit_price_usd,line_discount_usd,unit_cost_at_sale_usd
+OI000001,O000001,SKU-001,1,60.00,2.40,28.80

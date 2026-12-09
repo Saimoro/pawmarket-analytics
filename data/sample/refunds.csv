@@ -1,0 +1,2 @@
+refund_id,order_id,refund_datetime,refund_component,refund_amount_usd,refund_reason
+RF000001,O000001,2025-01-08 12:00:00,merchandise,5.00,damaged_item

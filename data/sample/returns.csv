@@ -1,0 +1,2 @@
+return_id,order_item_id,return_datetime,quantity_returned,restockable_flag,return_reason
+RT000001,OI000001,2025-01-20 12:00:00,1,true,not_as_expected

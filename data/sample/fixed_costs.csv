@@ -1,0 +1,2 @@
+fixed_cost_id,month_start,cost_category,cost_amount_usd,cost_description
+FC01-rent,2025-01-01,rent_utilities,8875,Synthetic fixed operating expense
