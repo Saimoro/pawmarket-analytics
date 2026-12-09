@@ -1,13 +1,13 @@
 # PawMarket — Project Brief
 
-**Workbook version:** v0.4.2  
+**Current workbook version:** v0.4.3  
 **Stage:** analytical design, scenario P&L and dashboard prototyping  
 **Kickoff:** 2026-11-16  
-**Target completion:** approximately Month 3 from kickoff *(provisional)*
+**Target completion:** provisional; dependent on source-data validation and analysis
 
 ## Objective
 
-Investigate why a fictional US pet-supplies e-commerce business is experiencing weakening operating efficiency over 12 months. Produce a transparent, reproducible analysis and practical management recommendations.
+Investigate why a fictional US pet-supplies e-commerce business experiences weakening operating efficiency over 12 months. Produce a transparent, reproducible analysis and practical management recommendations.
 
 ## Conventions
 
@@ -16,7 +16,7 @@ Investigate why a fictional US pet-supplies e-commerce business is experiencing 
 - Currency: USD
 - Period: 12 relative months (M01–M12)
 - Data: entirely synthetic
-- Exact calendar dates and reporting timezone: open
+- Exact calendar dates and reporting timezone: to be fixed before event-level generation
 
 ## Business model
 
@@ -24,17 +24,17 @@ Online retail of cat and dog products across food, litter, treats, toys and acce
 
 ## Current scenario signal
 
-The synthetic P&L represents **weakening quality of growth, not falling revenue**. From M01 to M12, net revenue rises by approximately 16.5%, operating profit rises by approximately 3.2%, and operating margin contracts by approximately 0.67 percentage points.
+The illustrative workbook P&L represents **weakening quality of growth, not falling revenue**. From M01 to M12, net revenue rises by approximately 16.5%, operating profit rises by approximately 3.2%, and operating margin contracts by approximately 0.67 percentage points.
 
 The operating-margin reference is 3%–6%. M03 is approximately 6.02%, slightly above the upper reference; the other 11 months are within the band. The range is a diagnostic reference, not a constraint that every month must satisfy.
 
-## Known management decision
+These are scenario inputs, not findings from event-level analysis.
 
-The business initially uses mixed fulfillment: third-party delivery partners plus in-house couriers. Management decides to terminate third-party contracts and move to fully in-house delivery. The working storyline also includes a reduction in pay for existing couriers as part of a cost and replacement-hiring decision.
+## Business context and investigation paths
 
-The analyst may know this decision. The exact effective date, staffing sequence, capacity consequences and hidden ground truth are not public. The decision is a candidate explanation, not proof of causation.
+The business initially uses mixed fulfillment: third-party delivery partners plus in-house couriers. Management decides to terminate third-party contracts and move to fully in-house delivery. The case investigates possible effects on delivery fees, courier payroll, capacity, paid hours, delivery time, on-time performance, failed attempts, complaints, compensation, cancellations, repeat behavior and contribution per order.
 
-Test effects on delivery fees, courier payroll, capacity, paid hours, delivery time, on-time performance, failed attempts, complaints, compensation, cancellations, repeat behavior and contribution per order.
+This decision is a candidate explanation, not proof of causation. Other explanations include seasonality, customer and product mix, acquisition efficiency, discounts, refunds and concurrent operating changes. Exact intervention timing and hidden data-generation logic remain private.
 
 ## Core questions
 
@@ -48,8 +48,9 @@ Test effects on delivery fees, courier payroll, capacity, paid hours, delivery t
 ## Methodology rules
 
 - Define numerator, denominator, grain, window and exclusions for every metric.
+- Recognize merchandise and shipping revenue on successful delivery; report orders by order-created date and delivery operations by delivery-completion date.
 - Distinguish ROAS from contribution-based ROMI.
-- Separate all-source `total_new_customers` from paid `paid_first_touch_new_customers`.
+- Separate all-source total_new_customers from paid_first_touch_new_customers.
 - Paid CAC uses paid first-touch customers only; CRM and organic customers are excluded.
 - Keep third-party fees and in-house payroll separate at source level.
 - Keep refunds, physical returns and incremental compensation separate.
@@ -60,20 +61,20 @@ Test effects on delivery fees, courier payroll, capacity, paid hours, delivery t
 
 ## Current workbook scope
 
-The v0.4.2 workbook includes project control sheets, data dictionary/model, metrics dictionary, a 12-month scenario P&L, editable assumptions, monthly/campaign/delivery starter inputs, and executive/marketing/delivery dashboard prototypes. It also separates all-source and paid first-touch new-customer denominators and adds trend checks.
+The v0.4.3 workbook includes project control sheets, data dictionary/model, metrics dictionary, a 12-month scenario P&L, editable assumptions, monthly/campaign/delivery starter inputs, and executive/marketing/delivery dashboard prototypes. v0.4.3 is documented as a visual-formatting revision; no change to formulas or business logic is claimed.
 
 Starter inputs are illustrative, not validated event-level records. Dashboards must be rebuilt from validated sources before final findings are reported.
 
 ## Out of scope for this iteration
 
-Live integrations, real customer data, production forecasting, final event-level source data, validated root-cause diagnosis and unsupported causal claims.
+Live integrations, real customer data, production forecasting and unsupported causal claims.
 
 ## Next stage
 
-1. Approve exact calendar dates and reporting timezone.
-2. Generate linked synthetic source records at the documented grains.
+1. Finalize source grains, event timestamps, status rules and reporting calendar.
+2. Generate linked synthetic source records using a reproducible seed.
 3. Validate keys, timestamps, statuses and monetary reconciliation.
-4. Rebuild monthly, campaign and delivery aggregates.
+4. Rebuild monthly, campaign and delivery aggregates from source records.
 5. Analyze findings, recommendations and limitations.
 
 **Status:** analytical design and scenario model only. No root cause or management recommendation has been validated.
