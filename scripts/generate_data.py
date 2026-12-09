@@ -180,12 +180,12 @@ def build(seed=SEED):
             refunds.append({"refund_id":f"RF{rseq:06d}","order_id":row.order_id,"refund_datetime":iso(dt),"refund_component":"shipping","refund_amount_usd":round(amount,2),"refund_reason":"delivery_issue"})
         if rng.random()<.035:
             line=oi[int(rng.integers(0,len(oi)))]; retseq+=1
-            returns.append({"return_id":f"RT{retseq:06d}","order_item_id":line["order_item_id"],"return_datetime":iso(pd.Timestamp(d["actual_datetime"])+pd.Timedelta(days=int(rng.integers(5,25))),"quantity_returned":1,"restockable_flag":bool(rng.random()<.62),"return_reason":str(rng.choice(["not_as_expected","wrong_size","damaged","changed_mind"]))})
+            returns.append({"return_id":f"RT{retseq:06d}","order_item_id":line["order_item_id"],"return_datetime":iso(pd.Timestamp(d["actual_datetime"])+pd.Timedelta(days=int(rng.integers(5,25)))),"quantity_returned":1,"restockable_flag":bool(rng.random()<.62),"return_reason":str(rng.choice(["not_as_expected","wrong_size","damaged","changed_mind"]))})
         late=pd.Timestamp(d["actual_datetime"])>pd.Timestamp(d["promised_datetime"]) if pd.notna(d["actual_datetime"]) else False
         prob=.012+(.075 if late else 0)+(.025 if d["delivery_model"]=="in_house" and pd.Timestamp(row.order_datetime).month>=7 else 0)
         if rng.random()<prob:
             cseq+=1; reason="late_delivery" if late else str(rng.choice(["damaged_goods","service_recovery","missing_item"]))
-            comps.append({"compensation_id":f"CP{cseq:06d}","order_id":row.order_id,"compensation_datetime":iso(pd.Timestamp(d["actual_datetime"])+pd.Timedelta(days=int(rng.integers(0,4))),"compensation_type":"goodwill_cash","compensation_amount_usd":round(float(rng.uniform(4,18)),2),"compensation_reason":reason})
+            comps.append({"compensation_id":f"CP{cseq:06d}","order_id":row.order_id,"compensation_datetime":iso(pd.Timestamp(d["actual_datetime"])+pd.Timedelta(days=int(rng.integers(0,4)))),"compensation_type":"goodwill_cash","compensation_amount_usd":round(float(rng.uniform(4,18)),2),"compensation_reason":reason})
     refunds=pd.DataFrame(refunds,columns=["refund_id","order_id","refund_datetime","refund_component","refund_amount_usd","refund_reason"])
     returns=pd.DataFrame(returns,columns=["return_id","order_item_id","return_datetime","quantity_returned","restockable_flag","return_reason"])
     compensations=pd.DataFrame(comps,columns=["compensation_id","order_id","compensation_datetime","compensation_type","compensation_amount_usd","compensation_reason"])
