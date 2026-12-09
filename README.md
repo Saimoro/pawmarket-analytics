@@ -75,7 +75,7 @@ The generator writes 15 CSV source tables plus `qa_checks.csv`. The checked-in `
 
 Run the SQL in PostgreSQL after loading the generated CSVs into tables with the same names:
 
-- [sql/queries.sql](sql/queries.sql) — 12 commented analytical queries.
+- [sql/queries.sql](sql/queries.sql) — 13 commented analytical queries.
 - [data/README.md](data/README.md) — table inventory, generation and import notes.
 - [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md) — business context and scope.
 - [docs/WORKBOOK_GUIDE.md](docs/WORKBOOK_GUIDE.md) — workbook sheet map.
