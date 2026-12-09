@@ -1,8 +1,10 @@
-# Financial Model Notes — PawMarket v0.4.2
+# Financial Model Notes — PawMarket v0.4.3
 
 ## Purpose
 
 The Financial Model is an illustrative 12-month scenario P&L for testing metric definitions, financial bridges and dashboard logic. Every input is synthetic. It is not a real company's financial statement, forecast or finding.
+
+v0.4.3 is a visual-formatting revision of the workbook. This document does not claim that formulas, source data or underlying business logic changed in that revision.
 
 ## Scenario interpretation
 
@@ -21,6 +23,8 @@ The operating-margin reference is 3%–6%. M03 is approximately 6.02%, slightly 
 - **Net merchandise revenue:** gross merchandise sales less merchandise discounts and merchandise refunds. Excludes shipping revenue and sales tax.
 - **Net shipping revenue:** shipping fees charged less shipping refunds.
 - **Net revenue:** net merchandise revenue plus net shipping revenue; excludes sales tax.
+
+For event-level reporting, revenue is recognized on successful delivery. Orders are counted by creation date; revenue is assigned to the successful delivery date; delivery operations are assigned to delivery-completion date. These monthly counts need not match.
 
 ## Profit bridge
 
@@ -52,8 +56,8 @@ Do not charge both third-party fees and in-house payroll to the same delivery. D
 
 ## Paid acquisition and CRM
 
-- `total_new_customers`: distinct new customers from all acquisition sources.
-- `paid_first_touch_new_customers`: distinct new customers assigned to paid first touch.
+- total_new_customers: distinct new customers from all acquisition sources.
+- paid_first_touch_new_customers: distinct new customers assigned to paid first touch.
 - Paid new-customer CAC = paid media spend / paid first-touch new customers.
 - CRM and organic acquisition are excluded from paid CAC.
 
@@ -75,3 +79,5 @@ Percentage assumptions are stored as decimal fractions and displayed as percenta
 ## Reconciliation and limitations
 
 Monthly campaign spend reconciles to paid media in the scenario P&L. Paid CAC uses a separate paid first-touch denominator. Delivery inputs are illustrative aggregates and do not expose the exact delivery-model split or intervention date. The final model must reconcile generated orders, order items, refunds, returns, deliveries, payroll, paid media, CRM and fixed costs to monthly financial totals.
+
+No event-level source data has been generated or validated yet. Scenario metrics must not be presented as event-level analytical findings.
