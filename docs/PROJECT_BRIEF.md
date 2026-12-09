@@ -59,7 +59,7 @@ These are results from a synthetic scenario, not observations from a real busine
 - Reproducible generator at `scripts/generate_data.py`.
 - Fifteen linked source tables plus automated QA checks.
 - Compact sample CSVs in `data/sample/`.
-- Twelve PostgreSQL queries in `sql/queries.sql`.
+- Thirteen PostgreSQL queries in `sql/queries.sql`.
 
 The event-level model is a separate detailed synthetic realization. It is not yet claimed to reconcile exactly to every line of the workbook P&L.
 
