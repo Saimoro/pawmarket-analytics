@@ -50,6 +50,18 @@ The main pressure is fulfillment economics during the shift toward in-house deli
 
 This is a designed synthetic scenario. The delivery transition and service deterioration are associated in the generated data; the result is not real-world causal evidence and should not be generalized beyond this case. Other factors, including product mix, refunds, paid acquisition and fixed costs, are included in the analysis rather than assumed away.
 
+## Business Conclusion
+
+PawMarket is growing in sales, but the quality of that growth is weakening. Net revenue increases by 16.9% between M01 and M12, while operating profit declines by 7.3% and operating margin contracts by 0.52 percentage points. The business processes more revenue but retains less operating profit from it.
+
+The event-level results point to fulfillment as a priority area for investigation. Delivery costs rise faster than revenue, on-time performance deteriorates, compensation events become more frequent, and in-house courier throughput remains almost unchanged. The expansion of in-house delivery coincides with these changes, but this synthetic analysis does not prove that the delivery model caused the margin decline.
+
+**Recommended decision:** do not treat revenue growth as evidence that the operating model is healthy, and do not expand or reverse the in-house model based on headline figures alone. First compare in-house and third-party delivery on fully loaded cost per successful delivery, on-time rate, failed-delivery rate and compensation cost. Segment the comparison by month and delivery area, and account for order volume and mix.
+
+The immediate objective is to understand the true cost and service quality of each fulfillment model before making a scaling decision. Evaluate proposed changes against both contribution profit and customer experience, not revenue or delivery cost in isolation.
+
+*This recommendation applies to the fictional PawMarket scenario and is a hypothesis for further analysis, not a real-world causal conclusion.*
+
 ## Analytical guardrails
 
 - Revenue is recognized on successful delivery (`deliveries.actual_datetime`).
