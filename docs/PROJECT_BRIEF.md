@@ -1,9 +1,9 @@
 # PawMarket — Project Brief
 
 **Current workbook version:** v0.4.3  
-**Stage:** analytical design, scenario P&L and dashboard prototyping  
+**Stage:** first event-level synthetic data release and SQL analysis  
 **Kickoff:** 2026-11-16  
-**Target completion:** provisional; dependent on source-data validation and analysis
+**Target completion:** provisional; dependent on SQL validation and dashboard work
 
 ## Objective
 
@@ -14,27 +14,21 @@ Investigate why a fictional US pet-supplies e-commerce business experiences weak
 - Analyst: Junior Product / Data Analyst
 - Audience: business owner and functional managers
 - Currency: USD
-- Period: 12 relative months (M01–M12)
+- Period: 12 relative months (M01–M12; generated as Jan–Dec 2025)
 - Data: entirely synthetic
-- Exact calendar dates and reporting timezone: to be fixed before event-level generation
+- Reporting timestamps: UTC in the generated files
 
 ## Business model
 
 Online retail of cat and dog products across food, litter, treats, toys and accessories. Repeat purchasing is part of the model, but its behavior and economics must be measured rather than assumed.
 
-## Current scenario signal
+## Event-level scenario signal
 
-The illustrative workbook P&L represents **weakening quality of growth, not falling revenue**. From M01 to M12, net revenue rises by approximately 16.5%, operating profit rises by approximately 3.2%, and operating margin contracts by approximately 0.67 percentage points.
+The seeded event-level dataset contains 42,608 orders and 13,788 customers. In the generated run, net revenue increases by approximately 16.9%, while operating profit falls by approximately 7.3% and operating margin contracts by approximately 0.52 percentage points.
 
-The operating-margin reference is 3%–6%. M03 is approximately 6.02%, slightly above the upper reference; the other 11 months are within the band. The range is a diagnostic reference, not a constraint that every month must satisfy.
+The in-house share of dispatched deliveries rises from approximately 31% to 96%. Over the same period, on-time delivery falls by approximately 10.7 percentage points and delivery operating cost grows faster than revenue.
 
-These are scenario inputs, not findings from event-level analysis.
-
-## Business context and investigation paths
-
-The business initially uses mixed fulfillment: third-party delivery partners plus in-house couriers. Management decides to terminate third-party contracts and move to fully in-house delivery. The case investigates possible effects on delivery fees, courier payroll, capacity, paid hours, delivery time, on-time performance, failed attempts, complaints, compensation, cancellations, repeat behavior and contribution per order.
-
-This decision is a candidate explanation, not proof of causation. Other explanations include seasonality, customer and product mix, acquisition efficiency, discounts, refunds and concurrent operating changes. Exact intervention timing and hidden data-generation logic remain private.
+These are results from a synthetic scenario, not observations from a real business. They are intended to support analysis practice, not to establish a real-world causal effect.
 
 ## Core questions
 
@@ -48,33 +42,32 @@ This decision is a candidate explanation, not proof of causation. Other explanat
 ## Methodology rules
 
 - Define numerator, denominator, grain, window and exclusions for every metric.
-- Recognize merchandise and shipping revenue on successful delivery; report orders by order-created date and delivery operations by delivery-completion date.
+- Recognize merchandise and shipping revenue on successful delivery; report orders by order-created date and delivery operations by their event dates.
 - Distinguish ROAS from contribution-based ROMI.
-- Separate all-source total_new_customers from paid_first_touch_new_customers.
-- Paid CAC uses paid first-touch customers only; CRM and organic customers are excluded.
-- Keep third-party fees and in-house payroll separate at source level.
+- Separate all-source new customers from paid first-touch new customers.
+- Paid CAC uses paid first-touch customers only; CRM and organic acquisition are excluded.
+- Keep third-party fees and in-house courier payroll separate at source level.
 - Keep refunds, physical returns and incremental compensation separate.
 - Aggregate one-to-many facts before joining.
 - Compare cohorts at equal ages and exclude immature windows.
 - Reconcile order-level and finance-level totals.
 - Mark assumptions, limitations and causal uncertainty.
 
-## Current workbook scope
+## Current deliverables
 
-The v0.4.3 workbook includes project control sheets, data dictionary/model, metrics dictionary, a 12-month scenario P&L, editable assumptions, monthly/campaign/delivery starter inputs, and executive/marketing/delivery dashboard prototypes. v0.4.3 is documented as a visual-formatting revision; no change to formulas or business logic is claimed.
+- Workbook v0.4.3 with project controls, data model, metric definitions, scenario P&L and dashboard prototypes.
+- Reproducible generator at `scripts/generate_data.py`.
+- Fifteen linked source tables plus automated QA checks.
+- Compact sample CSVs in `data/sample/`.
+- Twelve PostgreSQL queries in `sql/queries.sql`.
 
-Starter inputs are illustrative, not validated event-level records. Dashboards must be rebuilt from validated sources before final findings are reported.
-
-## Out of scope for this iteration
-
-Live integrations, real customer data, production forecasting and unsupported causal claims.
+The event-level model is a separate detailed synthetic realization. It is not yet claimed to reconcile exactly to every line of the workbook P&L.
 
 ## Next stage
 
-1. Finalize source grains, event timestamps, status rules and reporting calendar.
-2. Generate linked synthetic source records using a reproducible seed.
-3. Validate keys, timestamps, statuses and monetary reconciliation.
-4. Rebuild monthly, campaign and delivery aggregates from source records.
-5. Analyze findings, recommendations and limitations.
+1. Execute and validate SQL queries against PostgreSQL.
+2. Reconcile generated event-level totals to the workbook P&L and document remaining differences.
+3. Build Finance, Marketing and Logistics pages in Power BI.
+4. Publish dashboard screenshots, supported findings and limitations.
 
-**Status:** analytical design and scenario model only. No root cause or management recommendation has been validated.
+**Status:** event-level synthetic data and SQL are available; Power BI and final recommendations remain in progress.
