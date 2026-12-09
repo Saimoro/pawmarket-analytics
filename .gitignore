@@ -1,0 +1,9 @@
+# Local Python environments and generated artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Full synthetic dataset is reproducible and generated locally
+data/generated/
