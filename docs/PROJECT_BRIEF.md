@@ -1,6 +1,6 @@
 # PawMarket — Project Brief
 
-**Current workbook version:** v0.4.3  
+**Current workbook version:** v0.5.0  
 **Stage:** first event-level synthetic data release and SQL analysis  
 **Kickoff:** 2026-11-16  
 **Target completion:** provisional; dependent on SQL validation and dashboard work
@@ -55,19 +55,19 @@ These are results from a synthetic scenario, not observations from a real busine
 
 ## Current deliverables
 
-- Workbook v0.4.3 with project controls, data model, metric definitions, scenario P&L and dashboard prototypes.
+- Workbook v0.5.0 with project controls, data model, metric definitions, scenario P&L, dashboard prototypes and the Event-level Findings sheet.
 - Reproducible generator at `scripts/generate_data.py`.
 - Fifteen linked source tables plus automated QA checks.
 - Compact sample CSVs in `data/sample/`.
 - Thirteen PostgreSQL queries in `sql/queries.sql`.
 
-The event-level model is a separate detailed synthetic realization. It is not yet claimed to reconcile exactly to every line of the workbook P&L.
+The workbook is the reference for published project metrics and business conclusions. The scenario model and event-level synthetic dataset remain distinct analytical layers; do not combine their figures without an explicit reconciliation.
 
 ## Next stage
 
-1. Execute and validate SQL queries against PostgreSQL.
-2. Reconcile generated event-level totals to the workbook P&L and document remaining differences.
-3. Build Finance, Marketing and Logistics pages in Power BI.
+1. Reconcile every published SQL metric to the v0.5.0 workbook definitions and formulas.
+2. Correct event-level cohort dates and validate monthly trends and delivery-model comparisons.
+3. Build Finance, Marketing and Logistics pages in Power BI from validated definitions.
 4. Publish dashboard screenshots, supported findings and limitations.
 
 **Status:** event-level synthetic data and SQL are available; Power BI and final recommendations remain in progress.
