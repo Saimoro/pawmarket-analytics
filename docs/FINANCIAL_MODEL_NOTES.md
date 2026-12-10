@@ -1,10 +1,10 @@
-# Financial Model Notes — PawMarket v0.4.3
+# Financial Model Notes — PawMarket v0.5.0
 
 ## Purpose
 
 The Financial Model is an illustrative 12-month scenario P&L for testing metric definitions, financial bridges and dashboard logic. Every input is synthetic. It is not a real company's financial statement, forecast or finding.
 
-v0.4.3 is a visual-formatting revision of the workbook. This document does not claim that formulas, source data or underlying business logic changed in that revision.
+v0.5.0 adds the Event-level Findings sheet. The original scenario P&L and the event-level synthetic dataset remain separate analytical layers.
 
 ## Scenario interpretation
 
@@ -26,7 +26,7 @@ For event-level reporting, revenue is recognized on successful delivery. Orders 
 1. Net merchandise revenue less COGS = gross profit.
 2. Gross profit less payment processing, packaging, picking, delivery operating costs and incremental compensation = contribution before paid marketing.
 3. Contribution before paid marketing less paid acquisition spend = contribution after paid marketing.
-4. Contribution after paid marketing less CRM direct costs and fixed operating costs = operating profit under this case definition.
+4. Contribution after paid marketing less fixed operating costs = operating profit in the v0.5.0 Event-level Findings bridge. CRM direct costs are tracked separately and are not deducted in this operating-profit definition.
 5. Operating margin = operating profit / total net revenue.
 
 ## Delivery cost
@@ -36,7 +36,7 @@ Delivery operating cost in the workbook is a percentage-of-revenue placeholder. 
 ## Refunds, returns and compensation
 
 - Refunds reduce the appropriate merchandise or shipping revenue component.
-- Returns are physical returned items and affect COGS only when restockable under the defined policy.
+- Returns are physical returned items. Restockable-return COGS credits are not included in the v0.5.0 Event-level Findings operating-profit bridge.
 - Incremental compensation is a separate customer-recovery cost.
 - Avoid double counting discounts, refunds or replacement COGS.
 
@@ -51,4 +51,4 @@ Delivery operating cost in the workbook is a percentage-of-revenue placeholder. 
 
 ## Reconciliation and limitations
 
-The current workbook and event-level dataset are separate synthetic artifacts. The event-level generator is designed for analysis practice and operational consistency; a formal reconciliation to every workbook P&L line remains a next-stage task. Do not describe the workbook scenario values as event-level results or vice versa.
+The scenario P&L and event-level dataset are separate synthetic layers. Use the workbook v0.5.0 definitions as the reference for published project metrics. SQL must reproduce those definitions. Do not describe scenario values as event-level results or vice versa.
