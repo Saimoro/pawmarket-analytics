@@ -1,5 +1,12 @@
 # Changelog
 
+## 2025 reporting-window and boundary-effect remediation — 2026-12-10
+
+- Restricted Query 01 and Query 12 output to calendar year 2025, excluding January 2026 as a thirteenth reporting month.
+- Replaced the previous M01-to-M12 deterioration narrative in README because the regenerated January 2025 baseline is left-boundary affected by the absence of December 2024 orders.
+- Updated the reported 2025 event-level endpoint figures and documented that February–September versus October–December averages are required for a fair operating-trend comparison.
+- Marked the workbook Event-level Findings reconciliation as still pending; the attached workbook has not yet been refreshed against the regenerated dataset.
+
 ## Audit remediation — generator reliability and calendar coverage — 2026-12-10
 
 - Fixed the generator's multiline QA error message, which caused a Python syntax error.
