@@ -1,5 +1,14 @@
 # Changelog
 
+## Audit remediation — generator reliability and calendar coverage — 2026-12-10
+
+- Fixed the generator's multiline QA error message, which caused a Python syntax error.
+- Changed order creation from days 1–21 to the full calendar month so order opportunities and daily campaign/CRM activity use a consistent calendar window.
+- Added a QA check that verifies generated orders reach the first and last calendar day of every month.
+- Added unittest smoke tests and a GitHub Actions workflow for generator validation and CLI execution.
+- Clarified that workbook metric definitions are canonical and SQL must reconcile to them.
+- Marked existing event-level headline figures provisional until the full-month dataset is regenerated and all financial metrics are recalculated.
+
 ## v0.5.0 — Event-level analysis and reconciliation — 2026-12-10
 
 - Corrected the event-level operating-profit bridge to include restockable-return COGS credits and CRM direct costs, matching the reviewed SQL definition.
