@@ -53,4 +53,4 @@ ANALYZE;
 
 ## Validation boundary
 
-The operating-profit bridge was restored to the reviewed SQL definition, including return COGS credits and CRM direct costs. A full numerical re-execution against PostgreSQL is still required after loading the updated generator output.
+The operating-profit bridge must reconcile to the canonical metric definitions in the workbook, including restockable-return COGS credits and CRM direct costs. SQL is the executable implementation, not a separate source of truth. A full numerical re-execution against PostgreSQL is required after regenerating the updated full-calendar-month dataset.
