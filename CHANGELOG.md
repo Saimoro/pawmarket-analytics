@@ -4,7 +4,7 @@
 
 - Restricted Query 01 and Query 12 output to calendar year 2025, excluding January 2026 as a thirteenth reporting month.
 - Added `scripts/refresh_findings.py` to reproduce the Q01 financial bridge and Q12 dispatch-month SLA metrics from the canonical seeded generator.
-- Added a CI step that runs the findings refresh and archives `findings_2025.json`.
+- Added a CI workflow that runs generator tests, generates the full seed dataset, loads all 15 tables into PostgreSQL 16.2, executes all 13 SQL queries and archives the findings JSON plus SQL output.
 - Regenerated the seed `20261209` dataset: 15 source tables, 257,018 rows and 22/22 QA checks passing.
 - Replaced the provisional trend narrative with the comparable-period results: February–September versus October–December monthly averages show net revenue +4.3%, operating profit −39.1%, operating margin −1.35 pp, delivery operating cost +14.8% and on-time delivery −7.04 pp.
 - Documented the January 2025 left-boundary effect and the different month bases used by Q01 (successful delivery) and Q12 (dispatch).
