@@ -110,6 +110,6 @@ Run the SQL in PostgreSQL after loading the generated CSVs into tables with the 
 
 ---
 
-**Я ВАЩЕ НЕ ЗНАЮ ОТКУДА ПОЯВИЛСЯ ГИТХАБ БОТ В КОНТРИБУТАРС**
+**IDK HOW TF THIS GITHUB BOT ENDED UP IN THE CONTRIBUTORS**
 
 *All companies, customers, transactions and business results in this case are fictional and synthetic.*
