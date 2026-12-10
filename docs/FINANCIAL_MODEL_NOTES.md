@@ -24,9 +24,9 @@ For event-level reporting, revenue is recognized on successful delivery. Orders 
 ## Profit bridge
 
 1. Net merchandise revenue less COGS = gross profit.
-2. Gross profit less payment processing, packaging, picking, delivery operating costs and incremental compensation = contribution before paid marketing.
+2. Add net shipping revenue to gross profit, then subtract payment processing, packaging, picking, delivery operating costs and incremental compensation = contribution before paid marketing.
 3. Contribution before paid marketing less paid acquisition spend = contribution after paid marketing.
-4. Contribution after paid marketing less fixed operating costs and CRM direct costs, plus restockable-return COGS credits, = operating profit under the event-level SQL definition.
+4. Contribution after paid marketing less fixed operating costs and CRM direct costs, plus restockable-return COGS credits, = operating profit.
 5. Operating margin = operating profit / total net revenue.
 
 ## Delivery cost
@@ -51,4 +51,10 @@ Delivery operating cost in the workbook is a percentage-of-revenue placeholder. 
 
 ## Reconciliation and limitations
 
-The scenario P&L and event-level dataset are separate synthetic layers. Use the reviewed SQL financial bridge as the reference for published event-level metrics; the workbook Event-level Findings sheet still requires a matching formula update. Do not describe scenario values as event-level results or vice versa.
+The scenario P&L and event-level dataset are separate synthetic layers. The workbook Metrics Dictionary defines the canonical published metric definitions. The Event-level Findings sheet presents those metrics, and SQL is the executable implementation that must reconcile to the workbook. The current workbook values still require an update to include CRM direct costs and restockable-return COGS credits consistently. Do not describe scenario values as event-level results or vice versa.
+
+## Open financial treatment questions
+
+- Failed and cancelled orders are excluded from recognized revenue. The current generator can still assign payment, packaging, picking and delivery costs to non-delivered orders. The financial bridge must explicitly define whether and where those costs are recognized.
+- Failed orders retain the synthetic `paid` order status, but the current generator does not create an automatic refund for every failed delivery. Do not interpret the resulting cash or customer-liability treatment as a complete accounting model.
+- Refunds and restockable-return credits are assigned to event month. Late-arriving events can therefore change a prior delivery cohort's economics; December is right-censored for returns occurring after year-end.
