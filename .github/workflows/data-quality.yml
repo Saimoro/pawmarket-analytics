@@ -6,18 +6,34 @@ on:
       - "scripts/**"
       - "tests/**"
       - "requirements.txt"
+      - "sql/**"
       - ".github/workflows/data-quality.yml"
   pull_request:
     paths:
       - "scripts/**"
       - "tests/**"
       - "requirements.txt"
+      - "sql/**"
       - ".github/workflows/data-quality.yml"
   workflow_dispatch:
 
 jobs:
   generator-smoke-test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16.2
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: pawmarket
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d pawmarket"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,16 +42,33 @@ jobs:
           cache: pip
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
+      - name: Install PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
       - name: Run generator tests
         run: python -m unittest discover -s tests -v
       - name: Verify command-line generation
         run: python scripts/generate_data.py --output-dir "$RUNNER_TEMP/pawmarket-generated" --seed 20261209
+      - name: Load generated tables into PostgreSQL
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d pawmarket -v ON_ERROR_STOP=1 -f sql/schema.sql
+          for table in customers products campaigns couriers orders deliveries order_items courier_monthly refunds returns compensations fixed_costs marketing_spend crm_activity order_attribution; do
+            psql -h localhost -U postgres -d pawmarket -v ON_ERROR_STOP=1 -c "\copy $table FROM '$RUNNER_TEMP/pawmarket-generated/$table.csv' CSV HEADER"
+          done
+          psql -h localhost -U postgres -d pawmarket -v ON_ERROR_STOP=1 -c "ANALYZE"
+      - name: Execute all 13 analytical queries
+        env:
+          PGPASSWORD: postgres
+        run: |
+          mkdir -p artifacts
+          psql -h localhost -U postgres -d pawmarket -v ON_ERROR_STOP=1 -f sql/queries.sql > artifacts/postgres_query_results.txt
       - name: Recompute 2025 findings
         run: python scripts/refresh_findings.py
-      - name: Upload 2025 findings
+      - name: Upload 2025 findings and SQL output
         uses: actions/upload-artifact@v4
         with:
           name: pawmarket-2025-findings
-          path: artifacts/findings_2025.json
+          path: artifacts/
           if-no-files-found: error
           retention-days: 7
