@@ -30,3 +30,12 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Verify command-line generation
         run: python scripts/generate_data.py --output-dir "$RUNNER_TEMP/pawmarket-generated" --seed 20261209
+      - name: Recompute 2025 findings
+        run: python scripts/refresh_findings.py
+      - name: Upload 2025 findings
+        uses: actions/upload-artifact@v4
+        with:
+          name: pawmarket-2025-findings
+          path: artifacts/findings_2025.json
+          if-no-files-found: error
+          retention-days: 7
