@@ -19,21 +19,21 @@ The generator creates 15 CSV source tables and `qa_checks.csv`. The findings ref
 Create all tables first by running `sql/schema.sql` in the target database. Then import the CSVs with headers in this order:
 
 ```sql
-\\copy customers FROM 'data/generated/customers.csv' CSV HEADER;
-\\copy products FROM 'data/generated/products.csv' CSV HEADER;
-\\copy campaigns FROM 'data/generated/campaigns.csv' CSV HEADER;
-\\copy couriers FROM 'data/generated/couriers.csv' CSV HEADER;
-\\copy orders FROM 'data/generated/orders.csv' CSV HEADER;
-\\copy deliveries FROM 'data/generated/deliveries.csv' CSV HEADER;
-\\copy order_items FROM 'data/generated/order_items.csv' CSV HEADER;
-\\copy courier_monthly FROM 'data/generated/courier_monthly.csv' CSV HEADER;
-\\copy refunds FROM 'data/generated/refunds.csv' CSV HEADER;
-\\copy returns FROM 'data/generated/returns.csv' CSV HEADER;
-\\copy compensations FROM 'data/generated/compensations.csv' CSV HEADER;
-\\copy fixed_costs FROM 'data/generated/fixed_costs.csv' CSV HEADER;
-\\copy marketing_spend FROM 'data/generated/marketing_spend.csv' CSV HEADER;
-\\copy crm_activity FROM 'data/generated/crm_activity.csv' CSV HEADER;
-\\copy order_attribution FROM 'data/generated/order_attribution.csv' CSV HEADER;
+\copy customers FROM 'data/generated/customers.csv' CSV HEADER;
+\copy products FROM 'data/generated/products.csv' CSV HEADER;
+\copy campaigns FROM 'data/generated/campaigns.csv' CSV HEADER;
+\copy couriers FROM 'data/generated/couriers.csv' CSV HEADER;
+\copy orders FROM 'data/generated/orders.csv' CSV HEADER;
+\copy deliveries FROM 'data/generated/deliveries.csv' CSV HEADER;
+\copy order_items FROM 'data/generated/order_items.csv' CSV HEADER;
+\copy courier_monthly FROM 'data/generated/courier_monthly.csv' CSV HEADER;
+\copy refunds FROM 'data/generated/refunds.csv' CSV HEADER;
+\copy returns FROM 'data/generated/returns.csv' CSV HEADER;
+\copy compensations FROM 'data/generated/compensations.csv' CSV HEADER;
+\copy fixed_costs FROM 'data/generated/fixed_costs.csv' CSV HEADER;
+\copy marketing_spend FROM 'data/generated/marketing_spend.csv' CSV HEADER;
+\copy crm_activity FROM 'data/generated/crm_activity.csv' CSV HEADER;
+\copy order_attribution FROM 'data/generated/order_attribution.csv' CSV HEADER;
 ANALYZE;
 ```
 
