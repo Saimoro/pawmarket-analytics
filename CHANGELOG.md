@@ -3,9 +3,12 @@
 ## 2025 reporting-window and boundary-effect remediation — 2026-12-10
 
 - Restricted Query 01 and Query 12 output to calendar year 2025, excluding January 2026 as a thirteenth reporting month.
-- Replaced the previous M01-to-M12 deterioration narrative in README because the regenerated January 2025 baseline is left-boundary affected by the absence of December 2024 orders.
-- Updated the reported 2025 event-level endpoint figures and documented that February–September versus October–December averages are required for a fair operating-trend comparison.
-- Marked the workbook Event-level Findings reconciliation as still pending; the attached workbook has not yet been refreshed against the regenerated dataset.
+- Added `scripts/refresh_findings.py` to reproduce the Q01 financial bridge and Q12 dispatch-month SLA metrics from the canonical seeded generator.
+- Added a CI step that runs the findings refresh and archives `findings_2025.json`.
+- Regenerated the seed `20261209` dataset: 15 source tables, 257,018 rows and 22/22 QA checks passing.
+- Replaced the provisional trend narrative with the comparable-period results: February–September versus October–December monthly averages show net revenue +4.3%, operating profit −39.1%, operating margin −1.35 pp, delivery operating cost +14.8% and on-time delivery −7.04 pp.
+- Documented the January 2025 left-boundary effect and the different month bases used by Q01 (successful delivery) and Q12 (dispatch).
+- Marked the workbook Event-level Findings reconciliation as still pending; the workbook itself has not yet been refreshed against the regenerated dataset.
 
 ## Audit remediation — generator reliability and calendar coverage — 2026-12-10
 
@@ -19,8 +22,7 @@
 ## v0.5.0 — Event-level analysis and reconciliation — 2026-12-10
 
 - Corrected the event-level operating-profit bridge to include restockable-return COGS credits and CRM direct costs, matching the reviewed SQL definition.
-- Updated README financial results to the reviewed SQL values: operating profit $9,049 → $8,634 (−4.6%); operating margin 2.68% → 2.19% (−0.49 pp).
-- Added the October–November deterioration point, delivery-model cost/SLA comparison and paid-channel ROMI interpretation to Key Findings.
+- Added the Event-level Findings sheet to the workbook; its figures now require refresh against the full-calendar-month 2025 run.
 - Fixed customer acquisition dates: customers without a successful delivered order now have NULL acquired_at, not an artificial 2025-12-31 date.
 - Rounded stored order and item currency fields to cents.
 - Added sql/schema.sql with DDL for all 15 source tables and analytical indexes.
