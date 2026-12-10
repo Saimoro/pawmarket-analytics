@@ -1,0 +1,21 @@
+name: Workbook export
+
+on:
+  push:
+    paths:
+      - "PawMarket_Project_Kickoff_v0.5.0.xlsx"
+      - ".github/workflows/export-workbook.yml"
+  workflow_dispatch:
+
+jobs:
+  export-workbook:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload source workbook
+        uses: actions/upload-artifact@v4
+        with:
+          name: pawmarket-workbook-source
+          path: PawMarket_Project_Kickoff_v0.5.0.xlsx
+          if-no-files-found: error
+          retention-days: 7
