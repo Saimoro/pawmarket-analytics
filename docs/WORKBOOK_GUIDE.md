@@ -1,4 +1,4 @@
-# Workbook Guide — PawMarket v0.4.3
+# Workbook Guide — PawMarket v0.5.0
 
 Start with Project Brief, Decision Log and Analysis Plan. Review Data Model, Data Dictionary and Metrics Dictionary before interpreting financial and dashboard sheets. Dashboards are prototypes based on synthetic scenario inputs.
 
@@ -41,10 +41,12 @@ Start with Project Brief, Decision Log and Analysis Plan. Review Data Model, Dat
 - Do not divide it by courier hours to infer an hourly wage.
 - Pair deliveries per 100 paid hours with on-time rate, success rate, delivery time and cost per delivered order.
 
-## Missing from this version
+## Event-level Findings
 
-Complete transaction-level customers, orders, order items, deliveries, courier payroll, refunds, returns, compensations, CRM activities and order-attribution records are not yet generated. Their intended schema is documented in Data Model.
+The v0.5.0 workbook adds an Event-level Findings sheet with a summary of the seeded event-level dataset, M01-to-M12 KPI comparisons, interpretation notes and recommended follow-up analysis. Keep these event-level results distinct from the original scenario dashboards and P&L until a metric-by-metric reconciliation is documented.
 
 ## Version note
 
-v0.4.3 is the current workbook version and includes a visual-formatting revision. The scenario interpretation, paid first-touch customer distinction, formula-driven monthly paid CAC and P&L trend checks carried forward from v0.4.2. This version note does not claim that the underlying business logic or source data were changed.
+v0.5.0 includes the Event-level Findings sheet. The workbook contains 16 sheets. Scenario dashboards and event-level findings represent separate synthetic analytical layers; do not mix their KPIs as if they came from one ledger.
+
+
