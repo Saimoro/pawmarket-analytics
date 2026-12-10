@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.5.1 — 2025 findings refresh and financial bridge correction — 2026-12-10
+
+- Refreshed the Event-level Findings sheet using the validated 2025 Q01/Q12 output and comparable-period averages.
+- Added an Event-level Monthly sheet with all 12 months of net revenue, operating profit, margin, delivery operating cost and on-time delivery.
+- Replaced the M01-to-M12 trend narrative with February–September versus October–December monthly averages: net revenue +4.3%, operating profit −39.1%, operating margin −1.35 pp, delivery operating cost +14.8% and on-time delivery −7.04 pp.
+- Corrected Financial Model contribution before paid marketing (B31:M31) to include net shipping revenue. The previous formula omitted shipping revenue from contribution and understated scenario operating profit.
+- Recalculated scenario outputs: operating margin is 7.59% in M01, 6.99% in M12 and 7.33% weighted for the year. All 12 months are above the proposed 3%–6% reference range; the range is a calibration note, not a reason to omit revenue.
+- Updated workbook guide, README and financial model notes to distinguish the scenario model from the event-level source results.
+
 ## 2025 reporting-window and boundary-effect remediation — 2026-12-10
 
 - Restricted Query 01 and Query 12 output to calendar year 2025, excluding January 2026 as a thirteenth reporting month.
