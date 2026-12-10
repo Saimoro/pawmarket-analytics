@@ -24,50 +24,33 @@ The current workbook is [PawMarket_Project_Kickoff_v0.5.0.xlsx](PawMarket_Projec
 
 ## Key Findings
 
-**The synthetic event-level run shows revenue growth alongside weaker operating profitability.**
+**The refreshed 2025 event-level run must be interpreted with a January boundary caveat.**
 
-The full seed run contains **42,608 orders, 13,788 customers and 104,708 order-item rows** across 12 months.
+The updated generator now creates orders throughout each calendar month. The first generated month still has a left-boundary effect: there are no December 2024 orders available to produce January 2025 deliveries, while January fixed operating costs are present. Therefore M01 is not a clean baseline for comparing the business with M12.
+
+The refreshed Q01 calculation, restricted to calendar year 2025, reports the following endpoint values:
 
 | Metric | M01 | M12 | Change |
 |---|---:|---:|---:|
-| Net revenue | $337.1k | $394.2k | **+16.9%** |
-| Operating profit | $9.0k | $8.6k | **−4.6%** |
-| Operating margin | 2.68% | 2.19% | **−0.49 pp** |
-| Delivery operating cost | $36.8k | $49.9k | **+35.5%** |
-| Delivery cost / net revenue | 10.9% | 12.7% | **+1.7 pp** |
-| In-house share of dispatched deliveries | 31.2% | 95.8% | **+64.6 pp** |
-| On-time delivery rate | 88.3% | 77.5% | **−10.7 pp** |
-| Courier payroll | $11.7k | $45.4k | **+287.7%** |
-| Customer compensation cost | $0.83k | $2.51k | **+202.3%** |
+| Net revenue | $326.3k | $398.9k | **+22.2%** |
+| Operating profit | $4.4k | $10.9k | **+148%** |
+| Operating margin | 1.35% | 2.74% | **+1.39 pp** |
 
-### What explains the margin pressure in this synthetic case?
+These endpoint deltas are arithmetic comparisons, not a reliable summary of the underlying operating trend. In particular, the unusually low M01 result is affected by the missing pre-period delivery pipeline. Do not use the M01-to-M12 profit or margin change as evidence that profitability improved over the year.
 
-The main pressure is fulfillment economics during the shift toward in-house delivery:
+**Use comparable periods for the business narrative.** The next valid comparison is the average monthly performance across February–September versus October–December 2025. That comparison must be calculated from the year-filtered Q01/Q12 output before making a claim about deterioration, recovery or the causes of margin movement. Until that calculation is documented, the project does not claim a definitive full-year direction for operating margin.
 
-- The in-house share rises from 31.2% to 95.8% of dispatched deliveries.
-- Total delivery operating cost grows faster than revenue, increasing from 10.9% to 12.7% of net revenue.
-- On-time delivery falls by 10.7 percentage points.
-- Compensation cost roughly triples as late-delivery and service-recovery events become more frequent.
-
-This is a designed synthetic scenario. The delivery transition and service deterioration are associated in the generated data; the result is not real-world causal evidence and should not be generalized beyond this case. Refunds, paid acquisition and fixed costs are included in the financial bridge. Product category is available for descriptive segmentation, but unit COGS is generated at a fixed 48% of selling price, so category-level cost differences are not modeled and product mix cannot currently explain gross-margin movement.
+The refreshed dataset also creates deliveries in January 2026. Q01 and Q12 explicitly exclude dates outside 2025 so that the reporting year remains consistent and the 13th month cannot be mistaken for M12.
 
 ## Business Conclusion
 
-PawMarket is growing in sales, but the quality of that growth is weakening. Net revenue increases by 16.9% between M01 and M12, while operating profit declines by 4.6% and operating margin contracts by 0.49 percentage points. The business processes more revenue but retains less operating profit from it.
+The refreshed event-level dataset is not yet ready for a definitive year-over-year narrative. The January boundary effect makes M01 an unsuitable baseline, and the previous README statements about a −4.6% operating-profit change and −0.49 percentage-point margin movement are superseded.
 
-The event-level results point to fulfillment as a priority area for investigation. Delivery costs rise faster than revenue, on-time performance deteriorates, and compensation events become more frequent. The expansion of in-house delivery coincides with these changes, but this synthetic analysis does not prove that the delivery model caused the margin decline.
+The analysis should focus on comparable full months. Calculate February–September averages and compare them with October–December averages for net revenue, operating profit, operating margin, delivery cost and on-time performance. Then inspect the monthly bridge to identify which cost or revenue components explain any observed change. Until those figures are recalculated from the refreshed 2025-only SQL output, avoid claiming that fulfillment caused a margin decline or that the business experienced a smooth year-long trend.
 
-The monthly trend shows that margin improved to roughly 3.8% in August–September, then deteriorated sharply from October: approximately 2.0% in October and 0.8% in November, before recovering to roughly 2.2% in December. Revenue fell by about 3.3% in both October and November. The deterioration therefore begins in October, not as a smooth year-long decline. See Query 12 for the full monthly series.
+Paid Search and Paid Social previously showed negative contribution-based ROMI despite positive ROAS. That conclusion should be retained only after the refreshed campaign-level outputs are rechecked; ROAS measures attributed revenue efficiency, not profitability.
 
-Delivery-model comparisons already show a material difference. In-house cost per delivered order rose from about $12.43 to $13.66, while third-party remained around $11.00. In-house on-time delivery fell from 84.8% to 76.9%; third-party stayed around 89–92%. The overall on-time decline is partly a mix effect as the delivery share shifts toward in-house, alongside weaker in-house performance. These are descriptive comparisons, not causal estimates.
-
-Paid Search and Paid Social have negative contribution-based ROMI despite ROAS of roughly 2.4–2.9x. Display has the highest attributed ROAS (about 8.4x), but this is not evidence of profitability. Use contribution ROMI and attribution caveats alongside ROAS.
-
-**Recommended decision:** do not treat revenue growth as evidence that the operating model is healthy, and do not expand or reverse the in-house model based on headline figures alone. Review the monthly cost and SLA gap by delivery model, then test operational changes against fully loaded cost per successful delivery, on-time rate, failed-delivery rate and compensation cost.
-
-The immediate objective is to understand the true cost and service quality of each fulfillment model before making a scaling decision. Evaluate proposed changes against both contribution profit and customer experience, not revenue or delivery cost in isolation.
-
-*This recommendation applies to the fictional PawMarket scenario and is a hypothesis for further analysis, not a real-world causal conclusion.*
+*All companies, customers, transactions and business results in this case are fictional and synthetic.*
 
 ## Analytical guardrails
 
