@@ -1,5 +1,7 @@
 # Analytical Methodology and Guardrails
 
+**Methodology version:** v0.5.0  
+
 ## Investigation stance
 
 PawMarket is fictional. The task is to investigate weakening operating efficiency, not confirm a predetermined narrative. The current scenario shows revenue growth with margin compression, not revenue contraction or a collapse in absolute operating profit.
@@ -45,7 +47,7 @@ Validate primary-key uniqueness, foreign-key integrity, missing identifiers/time
 
 ## Causal limitations
 
-A simple before/after comparison does not prove causation. Account for seasonality, volume, campaign mix, courier hours, product/customer mix and concurrent changes. State what the synthetic design can and cannot identify.
+A simple before/after comparison does not prove causation. Account for seasonality, volume, campaign mix, courier hours, customer mix and concurrent changes. Category-specific COGS is not modeled, so product mix cannot explain gross-margin movement. State what the synthetic design can and cannot identify.
 
 ## Target schedule
 
@@ -54,6 +56,6 @@ Provisional target: approximately Month 3 from kickoff.
 - Month 2: commercial, marketing, retention and delivery analysis.
 - Month 3: evidence synthesis, recommendations and portfolio presentation.
 
-## Public/private boundary
+## Synthetic scenario transparency
 
-Do not publish the exact hidden intervention date, planted data-generation switches, intended answer or effect sizes reserved for private ground truth. Public files may describe the management decision without disclosing the hidden answer used to validate the investigation.
+The generator is public and deterministic. Its scenario mechanics are therefore inspectable, not hidden ground truth. Document the principal assumptions plainly: the in-house delivery share increases through the year, the in-house late-delivery probability rises from mid-year, and unit COGS is set to 48% of unit selling price. These are design choices for a learning case, not empirically estimated effects. Do not describe the generated association as causal evidence. The generated workforce roster remains active throughout the period and hourly pay rates increase slightly; project narrative must not claim courier layoffs or pay cuts. Third-party delivery remains present in December, so do not describe the contract as fully terminated.
