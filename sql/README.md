@@ -50,6 +50,8 @@ ANALYZE;
 - Query 08 excludes cancelled-before-dispatch orders from the dispatched-order denominator.
 - Query 09 reports courier productivity and payroll metrics.
 - Query 10 keeps third-party fees separate from in-house payroll.
+- Queries 01 and 12 restrict the reporting output to calendar year 2025 (month_start >= DATE '2025-01-01' AND month_start < DATE '2026-01-01'). This excludes January 2026 deliveries that can appear because delivery events cross the generated order-year boundary.
+- January 2025 has a left-boundary effect because no December 2024 orders exist in the generated dataset. Avoid using M01 as an unqualified baseline; compare complete-month averages such as February–September versus October–December when describing the operating trend.
 - Query 12 reports monthly changes using the same operating-margin expression as Query 01.
 
 ## Validation boundary
