@@ -1,0 +1,65 @@
+name: Workbook refresh
+
+on:
+  push:
+    paths:
+      - "scripts/refresh_workbook.py"
+      - ".github/workflows/workbook-refresh.yml"
+      - "PawMarket_Project_Kickoff_v0.5.0.xlsx"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-workbook:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt openpyxl
+      - name: Recompute validated 2025 findings
+        run: python scripts/refresh_findings.py
+      - name: Build refreshed workbook
+        run: python scripts/refresh_workbook.py
+      - name: Install LibreOffice for formula recalculation
+        run: sudo apt-get update && sudo apt-get install -y libreoffice-calc
+      - name: Recalculate workbook formulas
+        run: |
+          mkdir -p "$RUNNER_TEMP/recalc"
+          libreoffice --headless --convert-to xlsx --outdir "$RUNNER_TEMP/recalc" PawMarket_Project_Kickoff_v0.5.1.xlsx
+          cp "$RUNNER_TEMP/recalc/PawMarket_Project_Kickoff_v0.5.1.xlsx" PawMarket_Project_Kickoff_v0.5.1.xlsx
+      - name: Validate refreshed workbook
+        run: |
+          python - <<'PY'
+          from openpyxl import load_workbook
+          path = "PawMarket_Project_Kickoff_v0.5.1.xlsx"
+          formulas = load_workbook(path, data_only=False)
+          values = load_workbook(path, data_only=True)
+          assert "Event-level Monthly" in formulas.sheetnames
+          assert formulas["Financial Model"]["B31"].value == "=SUM(B17,B22,B26:B30)"
+          assert formulas["Financial Model"]["M31"].value == "=SUM(M17,M22,M26:M30)"
+          assert abs(values["Event-level Findings"]["B10"].value - 367575.90) < 0.01
+          assert abs(values["Event-level Findings"]["C11"].value - 7168.00) < 0.01
+          assert abs(values["Financial Model"]["B47"].value - 0.0759312617) < 0.000001
+          assert abs(values["Financial Model"]["M47"].value - 0.0698761835) < 0.000001
+          print("Workbook checks passed")
+          PY
+      - name: Commit refreshed workbook
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add PawMarket_Project_Kickoff_v0.5.1.xlsx
+          git commit -m "Refresh workbook v0.5.1 [skip ci]"
+          git push origin HEAD:main
+      - name: Upload refreshed workbook artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pawmarket-workbook-v0.5.1
+          path: PawMarket_Project_Kickoff_v0.5.1.xlsx
+          if-no-files-found: error
+          retention-days: 7
