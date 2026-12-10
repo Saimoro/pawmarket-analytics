@@ -43,7 +43,7 @@ Start with Project Brief, Decision Log and Analysis Plan. Review Data Model, Dat
 
 ## Event-level Findings
 
-The v0.5.0 workbook adds an Event-level Findings sheet with a summary of the seeded event-level dataset, M01-to-M12 KPI comparisons, interpretation notes and recommended follow-up analysis. Keep these event-level results distinct from the original scenario dashboards and P&L until a metric-by-metric reconciliation is documented.
+The v0.5.0 workbook adds an Event-level Findings sheet with a summary of the seeded event-level dataset, M01-to-M12 KPI comparisons, interpretation notes and recommended follow-up analysis. The event-level Findings sheet should be reconciled to SQL Query 01. The workbook source file has not yet been changed in this repository update; do not treat the sheet as reconciled until its formulas and monthly chart are updated.
 
 ## Version note
 
