@@ -246,6 +246,43 @@ fm["N31"] = "=SUM(B31:M31)"
 tt = wb["Task Tracker"]
 if tt["A2"].value and "v0.5.0" in str(tt["A2"].value):
     tt["A2"] = str(tt["A2"].value).replace("v0.5.0", "v0.5.1")
+tt["A2"] = (
+    "Updated for v0.5.1. Event-level data, 22/22 QA checks, all 13 PostgreSQL queries and the workbook refresh are complete; "
+    "campaign/retention deep-dives and final synthesis remain in progress."
+)
+tt["E16"] = (
+    "22 automated QA checks pass on the full generated dataset; all 13 analytical SQL queries execute successfully "
+    "against PostgreSQL 16.2. Q01/Q12 values reconcile to the reproducible 2025 findings refresh."
+)
+tt["E17"] = (
+    "Comparable-period business and delivery findings are calculated and SQL-validated; deeper paid acquisition, "
+    "cohort retention and alternative-driver analysis remain open."
+)
+tt["E18"] = (
+    "Event-level Findings and Event-level Monthly sheets are refreshed; the scenario contribution bridge includes "
+    "net shipping revenue. Original dashboards remain scenario prototypes; full dashboard integration remains open."
+)
+analysis = wb["Analysis Plan"]
+analysis["E6"] = "Done"
+decisions = wb["Decision Log"]
+decisions["C19"] = (
+    "Use 2025-01-01 through 2025-12-31 as the 12-month order/reporting period; event timestamps may cross into January 2026."
+)
+decisions["D19"] = "Confirmed"
+decisions["E19"] = (
+    "Applied to seed 20261209. Q01 and Q12 explicitly filter month_start to calendar year 2025; January 2025 remains left-boundary affected."
+)
+decisions["C20"] = "Use America/Chicago consistently for generated event timestamps."
+decisions["D20"] = "Confirmed"
+decisions["E20"] = "Applied consistently by the generator and reflected in the data model."
+decisions["E14"] = (
+    "The corrected scenario bridge includes net shipping revenue. All 12 scenario months now exceed the proposed 3%–6% reference range; "
+    "review assumptions separately rather than omitting shipping revenue."
+)
+decisions["E27"] = (
+    "Corrected scenario result: net revenue grows about 16.5%, operating profit about 7.2%, and operating margin compresses about 0.61 pp "
+    "from M01 to M12. This is only the illustrative scenario, not an event-level conclusion."
+)
 wb.properties.title = "PawMarket Project Kickoff v0.5.1"
 wb.properties.subject = "2025 event-level findings refresh and scenario financial bridge correction"
 wb.calculation = CalcProperties(calcMode="auto", fullCalcOnLoad=True, forceFullCalc=True)
