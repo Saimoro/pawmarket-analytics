@@ -55,7 +55,7 @@ def main():
     deliveries_cost["month_start"] = deliveries_cost.dispatch_month
     delivery_m = (deliveries_cost.assign(direct_cost=deliveries_cost.third_party_fee_usd + deliveries_cost.other_direct_delivery_cost_usd)
         .groupby("month_start").direct_cost.sum())
-    payroll = t["courier_monthly"].groupby("month_start").total_pay_usd.sum()
+    payroll = t["courier_monthly"].assign(month_start=pd.to_datetime(t["courier_monthly"].month_start)).groupby("month_start").total_pay_usd.sum()
     comps = t["compensations"].copy()
     comps["month_start"] = month(comps["compensation_datetime"])
     comp_m = comps.groupby("month_start").compensation_amount_usd.sum()
