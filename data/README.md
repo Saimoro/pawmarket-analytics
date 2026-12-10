@@ -13,11 +13,13 @@ python scripts/generate_data.py --output-dir data/generated --seed 20261209
 
 The generator writes 15 CSV source tables and `qa_checks.csv`. The full seed run used for the README findings contains 42,608 orders, 13,788 customers and approximately 105k order-item rows. The compact checked-in sample is for schema inspection and quick SQL testing only; it is not the source of the headline findings.
 
+**Dataset version:** v0.5.0  
+
 ## Source table inventory
 
 | Table | Grain | Purpose |
 |---|---|---|
-| customers | One row per customer | First-touch acquisition and cohort date |
+| customers | One row per customer | First-touch acquisition and first successful-delivery cohort date (nullable for customers without a delivered order) |
 | orders | One row per order | Order lifecycle, shipping revenue and order-level variable costs |
 | order_items | One row per order line | Merchandise sales, discounts and historical COGS |
 | products | One row per SKU | Product catalogue and category |
@@ -42,9 +44,11 @@ The generator writes 15 CSV source tables and `qa_checks.csv`. The full seed run
 - A delivery has one final outcome per order. Failed attempts are not successful deliveries.
 - Third-party fees are stored on third-party deliveries only. In-house courier payroll is stored in `courier_monthly`; do not charge both to the same delivery.
 - Refunds, physical returns and customer compensation are separate events.
-- Paid CAC uses customers with a paid first-touch channel. CRM and organic customers are excluded.
+- Paid CAC uses customers with a paid first-touch channel and a non-NULL successful-delivery acquisition date. CRM and organic customers are excluded.
 - ROAS attribution is separate from first-touch acquisition CAC.
 - Aggregate one-to-many facts before joining to avoid fan-out.
+- Customers without a successful delivered order retain NULL acquired_at; they are not assigned a synthetic month-end cohort date.
+- Currency fields are rounded to cents at the point they are written to CSV.
 
 ## Quality checks
 
