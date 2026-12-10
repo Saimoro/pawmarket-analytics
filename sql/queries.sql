@@ -98,7 +98,10 @@ SELECT month_start,net_merchandise_revenue,net_shipping_revenue,
        (net_merchandise_revenue+net_shipping_revenue-cogs-payment_fees-packaging_costs
          -picking_costs-delivery_cost-compensation_cost-paid_media_spend
          -fixed_operating_cost-crm_direct_cost)/NULLIF(net_merchandise_revenue+net_shipping_revenue,0) operating_margin
-FROM monthly_financials ORDER BY month_start;
+FROM monthly_financials
+WHERE month_start >= DATE '2025-01-01'
+  AND month_start < DATE '2026-01-01'
+ORDER BY month_start;
 
 
 -- 02. Orders by creation month vs successful deliveries by delivery month.
@@ -341,7 +344,10 @@ SELECT month_start,net_revenue,
        operating_margin-LAG(operating_margin) OVER(ORDER BY month_start) margin_change,
        delivery_cost,delivery_cost-LAG(delivery_cost) OVER(ORDER BY month_start) delivery_cost_change,
        on_time_rate,on_time_rate-LAG(on_time_rate) OVER(ORDER BY month_start) on_time_change
-FROM trend ORDER BY month_start;
+FROM trend
+WHERE month_start >= DATE '2025-01-01'
+  AND month_start < DATE '2026-01-01'
+ORDER BY month_start;
 
 
 -- 13. Identify each customer's first successful purchase with ROW_NUMBER().
