@@ -10,7 +10,7 @@ PawMarket is a fictional online retailer of cat and dog supplies. This project i
 
 > **2025 event-level refresh completed and SQL validated:** the full-calendar-month generator was rerun with seed `20261209`. The output contains 15 linked source tables and 257,018 rows; all 22 data-quality checks pass. GitHub Actions loads the generated tables into PostgreSQL 16.2 and successfully executes all 13 analytical queries. Q01 and Q12 are restricted to calendar year 2025. The reproducible calculation is in `scripts/refresh_findings.py`.
 
-**Current stage: first event-level data release and SQL analysis**
+**Current stage: validated event-level analysis and workbook reconciliation**
 
 The project includes:
 - A documented business case and metric definitions.
@@ -18,9 +18,11 @@ The project includes:
 - 15 linked source tables covering customers, orders, items, deliveries, workforce, marketing, refunds, returns and costs.
 - Automated data-quality checks.
 - PostgreSQL analysis queries for financial performance, acquisition, retention and delivery.
-- A compact linked preview dataset in `data/sample/`.
+- A refreshed Excel workbook with the event-level monthly data and comparable-period findings.
 
-The workbook [PawMarket_Project_Kickoff_v0.5.0.xlsx](PawMarket_Project_Kickoff_v0.5.0.xlsx) contains the original scenario P&L and dashboards plus an Event-level Findings sheet. The scenario model and event-level source model are separate synthetic layers and must not be mixed. **The workbook's Event-level Findings sheet still needs to be refreshed against the calculations below.**
+The workbook [PawMarket_Project_Kickoff_v0.5.1.xlsx](PawMarket_Project_Kickoff_v0.5.1.xlsx) adds an **Event-level Monthly** sheet and refreshes **Event-level Findings** from the validated 2025 output. It also corrects the scenario P&L contribution bridge to include net shipping revenue. The scenario model and event-level source model are separate synthetic layers and must not be mixed.
+
+The scenario formula correction changes the illustrative P&L: operating margin is now 7.59% in M01 and 6.99% in M12, with a 7.33% weighted annual margin. All 12 months exceed the proposed 3%–6% reference range. This is a scenario-calibration issue, not an event-level finding; the shipping revenue must not be omitted to force the scenario back into that range.
 
 ## Key Findings
 
@@ -101,10 +103,10 @@ Run the SQL in PostgreSQL after loading the generated CSVs into tables with the 
 
 ## Roadmap
 
-1. Refresh the workbook Event-level Findings sheet and reconcile its figures to the 2025 event-level calculation.
-2. Recheck campaign-level ROAS and contribution-based ROMI on the refreshed data.
-3. Build Finance, Marketing and Logistics pages in Power BI from the validated event-level model.
-4. Extend delivery analysis with geography and capacity segmentation.
+1. Recheck campaign-level ROAS and contribution-based ROMI on the refreshed data.
+2. Build Finance, Marketing and Logistics pages in Power BI from the validated event-level model.
+3. Extend delivery analysis with geography and capacity segmentation.
+4. Refine the financial treatment of failed/cancelled orders and late-arriving refunds/returns.
 
 ---
 
