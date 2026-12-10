@@ -148,7 +148,8 @@ def build(seed=SEED):
                 item_rows.append({"order_item_id":f"OI{item_seq:08d}","order_id":oid,"sku":prod[0],"quantity":qty,
                     "unit_price_usd":round(unit_price,4),"line_discount_usd":round(discount,4),
                     "unit_cost_at_sale_usd":round(unit_price*.48,4)})
-    orders=pd.DataFrame(order_rows); items=pd.DataFrame(item_rows); deliveries=pd.DataFrame(delivery_rows); attribution=pd.DataFrame(attrib_rows)\n    items[["unit_price_usd","line_discount_usd","unit_cost_at_sale_usd"]]=items[["unit_price_usd","line_discount_usd","unit_cost_at_sale_usd"]].round(2)
+    orders=pd.DataFrame(order_rows); items=pd.DataFrame(item_rows); deliveries=pd.DataFrame(delivery_rows); attribution=pd.DataFrame(attrib_rows)
+    items[["unit_price_usd","line_discount_usd","unit_cost_at_sale_usd"]]=items[["unit_price_usd","line_discount_usd","unit_cost_at_sale_usd"]].round(2)
     delivered=deliveries.loc[deliveries.delivery_status.eq("delivered"),["order_id","actual_datetime"]]
     acquired=orders.merge(delivered,on="order_id").groupby("customer_id").actual_datetime.min()
     cust_df["acquired_at"]=cust_df.customer_id.map(acquired)
@@ -160,7 +161,9 @@ def build(seed=SEED):
     orders["payment_processing_fee_usd"]=(orders.gross-orders.discount+orders.shipping_fee_charged_usd)*.0278
     orders["packaging_cost_usd"]=(orders.gross-orders.discount+orders.shipping_fee_charged_usd)*.0058
     orders["picking_cost_usd"]=(orders.gross-orders.discount+orders.shipping_fee_charged_usd)*.0079
-    orders=orders.drop(columns=["gross","discount"])\n    money_cols=["shipping_fee_charged_usd","tax_collected_usd","payment_processing_fee_usd","packaging_cost_usd","picking_cost_usd"]\n    orders[money_cols]=orders[money_cols].round(2)
+    orders=orders.drop(columns=["gross","discount"])
+    money_cols=["shipping_fee_charged_usd","tax_collected_usd","payment_processing_fee_usd","packaging_cost_usd","picking_cost_usd"]
+    orders[money_cols]=orders[money_cols].round(2)
     refunds=[]; returns=[]; comps=[]; rseq=0; retseq=0; cseq=0
     dlookup=deliveries.set_index("order_id").to_dict("index")
     item_lookup={k:g.to_dict("records") for k,g in items.groupby("order_id")}
@@ -238,7 +241,8 @@ def validate(t):
     checks=[]
     def add(name,passed,detail): checks.append({"check":name,"passed":bool(passed),"detail":str(detail)})
     add("orders PK unique",t["orders"].order_id.is_unique,len(t["orders"]))
-    add("customers PK unique",t["customers"].customer_id.is_unique,len(t["customers"]))\n    add("customers acquisition date nullable only without delivered order",t["customers"].loc[t["customers"].acquired_at.notna(),"acquired_at"].notna().all(),int(t["customers"].acquired_at.isna().sum()))
+    add("customers PK unique",t["customers"].customer_id.is_unique,len(t["customers"]))
+    add("customers acquisition date nullable only without delivered order",t["customers"].loc[t["customers"].acquired_at.notna(),"acquired_at"].notna().all(),int(t["customers"].acquired_at.isna().sum()))
     add("order_items order FK",t["order_items"].order_id.isin(t["orders"].order_id).all(),len(t["order_items"]))
     add("order_items SKU FK",t["order_items"].sku.isin(t["products"].sku).all(),len(t["order_items"]))
     add("delivery 1:1",t["deliveries"].order_id.is_unique and t["deliveries"].order_id.isin(t["orders"].order_id).all(),len(t["deliveries"]))
@@ -269,7 +273,8 @@ def main():
     tables=build(args.seed);qa=validate(tables)
     for name,df in tables.items(): df.to_csv(out/f"{name}.csv",index=False)
     qa.to_csv(out/"qa_checks.csv",index=False)
-    if not qa.passed.all(): raise SystemExit("Data QA failed:\n"+qa.loc[~qa.passed].to_string(index=False))
+    if not qa.passed.all(): raise SystemExit("Data QA failed:
+"+qa.loc[~qa.passed].to_string(index=False))
     print(f"Generated {len(tables)} tables and {sum(len(x) for x in tables.values()):,} rows.")
     print(f"QA: {qa.passed.sum()}/{len(qa)} checks passed. Seed: {args.seed}")
 if __name__=="__main__": main()
