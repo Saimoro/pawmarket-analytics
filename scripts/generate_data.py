@@ -88,7 +88,7 @@ def build(seed=SEED):
         temp_items=[]
         for cust in month_customers:
             order_seq+=1; oid=f"O{order_seq:07d}"
-            day=int(rng.integers(1,max(2,days_in_month-9)))
+            day=int(rng.integers(1,days_in_month+1))
             created=month+pd.Timedelta(days=day-1,hours=int(rng.integers(8,21)),minutes=int(rng.integers(0,60)))
             outcome=rng.choice(["delivered","failed","cancelled_before_dispatch"],p=[.965,.022,.013])
             dispatched=created+pd.Timedelta(hours=int(rng.integers(1,8))) if outcome!="cancelled_before_dispatch" else pd.NaT
@@ -273,8 +273,7 @@ def main():
     tables=build(args.seed);qa=validate(tables)
     for name,df in tables.items(): df.to_csv(out/f"{name}.csv",index=False)
     qa.to_csv(out/"qa_checks.csv",index=False)
-    if not qa.passed.all(): raise SystemExit("Data QA failed:
-"+qa.loc[~qa.passed].to_string(index=False))
+    if not qa.passed.all(): raise SystemExit("Data QA failed:\n"+qa.loc[~qa.passed].to_string(index=False))
     print(f"Generated {len(tables)} tables and {sum(len(x) for x in tables.values()):,} rows.")
     print(f"QA: {qa.passed.sum()}/{len(qa)} checks passed. Seed: {args.seed}")
 if __name__=="__main__": main()
