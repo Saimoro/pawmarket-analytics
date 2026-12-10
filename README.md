@@ -8,6 +8,8 @@ PawMarket is a fictional online retailer of cat and dog supplies. This project i
 
 ## Project status
 
+> **Data refresh in progress:** the generator was corrected after an independent audit. Orders are now distributed across the full calendar month instead of days 1–21. The headline event-level figures below describe the previous generated run and must be treated as provisional until the refreshed CSVs and PostgreSQL results are regenerated and reconciled. Do not use the current CAC, ROAS or ROMI values as final.
+
 **Current stage: first event-level data release and SQL analysis**
 
 The project now includes:
