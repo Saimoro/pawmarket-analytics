@@ -1,25 +1,30 @@
 # Changelog
 
+## v0.5.0 — Event-level analysis and reconciliation — 2026-12-10
+
+- Corrected the event-level operating-profit bridge to include restockable-return COGS credits and CRM direct costs, matching the reviewed SQL definition.
+- Updated README financial results to the reviewed SQL values: operating profit $9,049 → $8,634 (−4.6%); operating margin 2.68% → 2.19% (−0.49 pp).
+- Added the October–November deterioration point, delivery-model cost/SLA comparison and paid-channel ROMI interpretation to Key Findings.
+- Fixed customer acquisition dates: customers without a successful delivered order now have NULL acquired_at, not an artificial 2025-12-31 date.
+- Rounded stored order and item currency fields to cents.
+- Added sql/schema.sql with DDL for all 15 source tables and analytical indexes.
+- Updated SQL setup instructions to load the schema and run ANALYZE.
+- Updated active project documentation to workbook v0.5.0 and corrected the query count to 13.
+- Clarified that product category supports descriptive segmentation only; category-specific COGS is not modeled.
+- Clarified the public synthetic scenario assumptions and removed claims that conflict with generated delivery/payroll behavior.
+
 ## Event-level data and SQL release — 2026-12-09
 
 - Added a reproducible seeded synthetic data generator for 15 linked source tables.
-- Added a compact sample CSV preview for every source table under `data/sample/`.
+- Added a compact sample CSV preview for every source table under data/sample/.
 - Added automated QA checks for keys, relationships, delivery states and cost exclusivity.
-- Added 12 PostgreSQL analytical queries covering financial performance, CAC, ROAS, contribution ROMI, cohorts, retention, delivery SLA, courier productivity and compensation.
+- Added 13 PostgreSQL analytical queries covering financial performance, CAC, ROAS, contribution ROMI, cohorts, retention, delivery SLA, courier productivity and compensation.
 - Replaced the README's roadmap-only description with the current project status and a clearly labeled synthetic Key Findings section.
-- Clarified that event-level figures are a separate detailed synthetic realization and are not yet reconciled line by line to workbook v0.4.3.
 - Power BI implementation and final recommendations remain in progress.
-
-## Repository documentation refresh — 2026-12-09
-
-- Reworked README to distinguish completed design work, the existing scenario workbook and implementation tasks that had not started.
-- Added an explicit Key Findings status so scenario calibration values cannot be mistaken for validated analytical results.
-- Aligned the Project Brief and Financial Model Notes with workbook v0.4.3.
-- Expanded the synthetic-data generation contract, including event chronology, delivery-cost separation, attribution and reconciliation requirements.
 
 ## v0.4.3 — Workbook visual-formatting revision
 
-- Published the revised workbook as `PawMarket_Project_Kickoff_v0.4.3.xlsx`.
+- Published the revised workbook as PawMarket_Project_Kickoff_v0.4.3.xlsx.
 - Updated the repository documentation to identify v0.4.3 as the current workbook version.
 - This release is documented as a visual-formatting revision; no changes to formulas, source data or business logic are asserted here.
 
@@ -27,7 +32,7 @@
 
 - Clarified that the P&L represents weakening quality of growth rather than revenue contraction.
 - Added trend checks comparing net revenue growth, operating-profit growth and operating-margin movement.
-- Separated all-source `total_new_customers` from paid `paid_first_touch_new_customers`.
+- Separated all-source total_new_customers from paid paid_first_touch_new_customers.
 - Added formula-driven monthly paid CAC using paid first-touch customers.
 - Documented that delivery cost is a percentage-of-revenue placeholder, not courier payroll.
 - Documented the delivery throughput false lead and the need to pair productivity with service-quality measures.
