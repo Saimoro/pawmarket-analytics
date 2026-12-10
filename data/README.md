@@ -38,6 +38,7 @@ The generator writes 15 CSV source tables and `qa_checks.csv`. The full seed run
 ## Data rules
 
 - All records are fictional and use USD.
+- Order creation is distributed across the full calendar month; QA verifies that generated orders reach the first and last day of every month.
 - Revenue is recognized on successful delivery (`deliveries.actual_datetime`).
 - Orders are counted by creation date; revenue by successful-delivery date; delivery operations by their event timestamps.
 - `orders.order_status` and `deliveries.delivery_status` must agree.
@@ -52,7 +53,7 @@ The generator writes 15 CSV source tables and `qa_checks.csv`. The full seed run
 
 ## Quality checks
 
-The generator writes `qa_checks.csv` with checks for primary keys, foreign keys, delivery status/timestamp consistency, attribution uniqueness, delivery-cost exclusivity and non-negative costs. The script exits with an error if any check fails.
+The generator writes `qa_checks.csv` with checks for primary keys, foreign keys, full-month order-date coverage, delivery status/timestamp consistency, attribution uniqueness, delivery-cost exclusivity and non-negative costs. The current generator has 22 checks. The script exits with an error if any check fails.
 
 ## Sample files
 
