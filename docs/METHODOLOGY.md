@@ -31,7 +31,7 @@ Compare top-line growth with profit growth and margin movement. Do not describe 
 
 Keep all-source `total_new_customers` distinct from paid `paid_first_touch_new_customers`. Paid CAC uses the paid first-touch denominator. ROAS uses order-attributed revenue under the documented attribution model. CRM is a separate retention stream and excluded from paid CAC.
 
-Campaign-month paid-new-customer allocations are synthetic and need customer-level uniqueness checks. Compare retention cohorts at equal ages and exclude immature follow-up windows.
+Campaign-month paid-new-customer allocations are synthetic and need customer-level uniqueness checks. Order creation is distributed across the full calendar month so campaign spend and order opportunities share a calendar window. Compare retention cohorts at equal ages and exclude immature follow-up windows.
 
 ## Fulfillment and customer recovery
 
@@ -43,7 +43,7 @@ Current P&L delivery cost is a percentage-of-revenue placeholder, not payroll. R
 
 ## Data-quality checks
 
-Validate primary-key uniqueness, foreign-key integrity, missing identifiers/timestamps, event ordering, status/value consistency, duplicate business events, order-to-line reconciliation, refunds/returns, campaign spend, unique first-touch attribution, courier payroll/hours and monthly financial reconciliation.
+Validate primary-key uniqueness, foreign-key integrity, missing identifiers/timestamps, event ordering, status/value consistency, duplicate business events, order-to-line reconciliation, refunds/returns, campaign spend, unique first-touch attribution, courier payroll/hours, full-month order-date coverage and monthly financial reconciliation.
 
 ## Causal limitations
 
