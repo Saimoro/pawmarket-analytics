@@ -24,6 +24,8 @@ Online retail of cat and dog products across food, litter, treats, toys and acce
 
 ## Event-level scenario signal
 
+> **Refresh required:** the current summary figures below are from the prior generator window, which limited order creation to the first 21 days of each month. The generator has since been corrected to cover the full calendar month. Treat the figures as provisional until the refreshed data and SQL results are recalculated.
+
 The seeded event-level dataset contains 42,608 orders and 13,788 customers. In the generated run, net revenue increases by approximately 16.9%, while operating profit falls by approximately 4.6% and operating margin contracts by approximately 0.49 percentage points.
 
 The in-house share of dispatched deliveries rises from approximately 31% to 96%. Over the same period, on-time delivery falls by approximately 10.7 percentage points and delivery operating cost grows faster than revenue.
@@ -61,7 +63,7 @@ These are results from a synthetic scenario, not observations from a real busine
 - Compact sample CSVs in `data/sample/`.
 - Thirteen PostgreSQL queries in `sql/queries.sql`.
 
-The workbook is the reference for published project metrics and business conclusions. The scenario model and event-level synthetic dataset remain distinct analytical layers; do not combine their figures without an explicit reconciliation.
+The workbook Metrics Dictionary is the canonical definition for published project metrics; SQL is the executable implementation and must reconcile to it. The scenario model and event-level synthetic dataset remain distinct analytical layers; do not combine their figures without an explicit reconciliation.
 
 ## Next stage
 
