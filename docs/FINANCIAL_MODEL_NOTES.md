@@ -8,9 +8,25 @@ v0.5.0 adds the Event-level Findings sheet. The original scenario P&L and the ev
 
 ## Scenario interpretation
 
-The workbook scenario moves from approximately $336.8k to $392.5k in net revenue (+16.5%), while operating margin moves from approximately 5.85% to 5.18% (−0.67 percentage points). These values are workbook calibration inputs.
+The workbook scenario moves from approximately $336.8k to $392.5k in net revenue (+16.5%), while operating margin moves from approximately 5.85% to 5.18% (−0.67 percentage points). These values are workbook calibration inputs, not event-level results.
 
-The refreshed seeded event-level dataset is generated across full calendar months. Its 2025-only Q01 output reports approximately $326.3k net revenue and $4.4k operating profit in M01, versus $398.9k net revenue and $10.9k operating profit in M12; operating margin is approximately 1.35% and 2.74%, respectively. These endpoint values are not a reliable year-long trend comparison: January 2025 has a left-boundary effect because the dataset contains no December 2024 orders that could be delivered in January, while full-month fixed costs are present. Use February–September versus October–December monthly averages for the operating narrative. The scenario P&L and event-level source model remain separate synthetic layers; do not combine their figures as if they were one ledger.
+The refreshed seeded event-level dataset uses seed `20261209`, contains 15 source tables and 257,018 rows, and passes 22/22 QA checks. Q01 and Q12 report only calendar year 2025.
+
+January 2025 has a left-boundary effect: the generated history contains no December 2024 orders that could be delivered in January, while January fixed operating costs are present. M01 is therefore not a clean baseline for an operating trend. Use the average monthly performance in February–September versus October–December:
+
+| Metric | Feb–Sep monthly average | Oct–Dec monthly average | Change |
+|---|---:|---:|---:|
+| Net revenue | $367,575.90 | $383,516.41 | +4.34% |
+| Operating profit | $11,766.28 | $7,168.00 | −39.08% |
+| Operating margin | 3.18% | 1.83% | −1.35 pp |
+| Delivery operating cost | $42,057.07 | $48,275.28 | +14.79% |
+| On-time delivery rate | 85.66% | 78.62% | −7.04 pp |
+
+The endpoint values are $326,317.89 net revenue, $4,401.50 operating profit and 1.35% margin in M01; and $398,922.01 net revenue, $10,923.19 operating profit and 2.74% margin in M12. The apparent endpoint improvement in profit and margin is distorted by the January boundary effect and must not replace the comparable-period conclusion.
+
+Q01 financials are assigned to successful-delivery month. Q12 on-time performance is grouped by dispatch month. The reporting month basis differs between the two outputs and should be stated whenever they are compared.
+
+The scenario P&L and event-level source model remain separate synthetic layers; do not combine their figures as if they were one ledger.
 
 ## Revenue definitions
 
@@ -19,14 +35,14 @@ The refreshed seeded event-level dataset is generated across full calendar month
 - **Net shipping revenue:** shipping fees charged less shipping refunds.
 - **Net revenue:** net merchandise revenue plus net shipping revenue; excludes sales tax.
 
-For event-level reporting, revenue is recognized on successful delivery. Orders are counted by creation date; revenue is assigned to the successful delivery date; delivery operations are assigned to delivery-completion date. These monthly counts need not match.
+For event-level reporting, revenue is recognized on successful delivery. Orders are counted by creation date; revenue is assigned to the successful delivery date; delivery operations are assigned by their event timestamps. These monthly counts need not match.
 
 ## Profit bridge
 
 1. Net merchandise revenue less COGS = gross profit.
 2. Add net shipping revenue to gross profit, then subtract payment processing, packaging, picking, delivery operating costs and incremental compensation = contribution before paid marketing.
 3. Contribution before paid marketing less paid acquisition spend = contribution after paid marketing.
-4. Contribution after paid marketing less fixed operating costs and CRM direct costs, plus restockable-return COGS credits, = operating profit.
+4. Contribution after paid marketing less fixed operating costs and CRM direct costs = operating profit. Restockable-return COGS credits reduce COGS in the month of the return event.
 5. Operating margin = operating profit / total net revenue.
 
 ## Delivery cost
@@ -47,11 +63,11 @@ Delivery operating cost in the workbook is a percentage-of-revenue placeholder. 
 - Paid new-customer CAC = paid media spend / paid first-touch new customers.
 - CRM and organic acquisition are excluded from paid CAC.
 - ROAS is attributed net revenue / campaign spend; it is not a profit metric.
-- Contribution-based ROMI requires contribution allocated to orders credited to a campaign under the selected attribution model.
+- Contribution-based ROMI requires contribution allocated to orders credited to a campaign under the selected attribution model. Campaign-level profitability is not included in the refreshed README conclusion until the refreshed campaign outputs are rechecked.
 
 ## Reconciliation and limitations
 
-The scenario P&L and event-level dataset are separate synthetic layers. The workbook Metrics Dictionary defines the canonical published metric definitions. The Event-level Findings sheet presents those metrics, and SQL is the executable implementation that must reconcile to the workbook. The workbook Event-level Findings sheet still requires a refresh against the regenerated 2025-only SQL output. Until that reconciliation is completed, do not treat the workbook's current event-level values as final. Q01 and Q12 explicitly filter to 2025 so January 2026 deliveries cannot appear as a thirteenth reporting month. Do not describe scenario values as event-level results or vice versa.
+The scenario P&L and event-level dataset are separate synthetic layers. The workbook Metrics Dictionary defines the canonical published metric definitions. The Event-level Findings sheet should reconcile to the 2025-only SQL output and the reproducible `scripts/refresh_findings.py` calculation. The workbook Event-level Findings sheet has not yet been refreshed; do not treat its old event-level values as final. Q01 and Q12 explicitly filter to 2025 so January 2026 deliveries cannot appear as a thirteenth reporting month.
 
 ## Open financial treatment questions
 
@@ -59,3 +75,4 @@ The scenario P&L and event-level dataset are separate synthetic layers. The work
 - Failed orders retain the synthetic `paid` order status, but the current generator does not create an automatic refund for every failed delivery. Do not interpret the resulting cash or customer-liability treatment as a complete accounting model.
 - Refunds and restockable-return credits are assigned to event month. Late-arriving events can therefore change a prior delivery cohort's economics; December is right-censored for returns occurring after year-end.
 - The generated event history starts in January 2025 and has no December 2024 order pipeline. January 2025 delivery revenue is therefore left-boundary affected and should not be used as an unqualified baseline against later months.
+- The scenario workbook's formula-level bridge still needs a direct audit against the approved definition of net revenue (net merchandise revenue plus net shipping revenue); do not assume the scenario model and event-level SQL are already reconciled.
