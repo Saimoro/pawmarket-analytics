@@ -8,7 +8,7 @@ PawMarket is a fictional online retailer of cat and dog supplies. This project i
 
 ## Project status
 
-> **2025 event-level refresh completed:** the full-calendar-month generator was rerun with seed `20261209`. The output contains 15 linked source tables and 257,018 rows; all 22 data-quality checks pass. Q01 and Q12 are restricted to calendar year 2025. The reproducible calculation is in `scripts/refresh_findings.py`.
+> **2025 event-level refresh completed and SQL validated:** the full-calendar-month generator was rerun with seed `20261209`. The output contains 15 linked source tables and 257,018 rows; all 22 data-quality checks pass. GitHub Actions loads the generated tables into PostgreSQL 16.2 and successfully executes all 13 analytical queries. Q01 and Q12 are restricted to calendar year 2025. The reproducible calculation is in `scripts/refresh_findings.py`.
 
 **Current stage: first event-level data release and SQL analysis**
 
