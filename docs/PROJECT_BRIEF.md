@@ -24,7 +24,7 @@ Online retail of cat and dog products across food, litter, treats, toys and acce
 
 ## Event-level scenario signal
 
-The seeded event-level dataset contains 42,608 orders and 13,788 customers. In the generated run, net revenue increases by approximately 16.9%, while operating profit falls by approximately 7.3% and operating margin contracts by approximately 0.52 percentage points.
+The seeded event-level dataset contains 42,608 orders and 13,788 customers. In the generated run, net revenue increases by approximately 16.9%, while operating profit falls by approximately 4.6% and operating margin contracts by approximately 0.49 percentage points.
 
 The in-house share of dispatched deliveries rises from approximately 31% to 96%. Over the same period, on-time delivery falls by approximately 10.7 percentage points and delivery operating cost grows faster than revenue.
 
@@ -65,8 +65,8 @@ The workbook is the reference for published project metrics and business conclus
 
 ## Next stage
 
-1. Reconcile every published SQL metric to the v0.5.0 workbook definitions and formulas.
-2. Correct event-level cohort dates and validate monthly trends and delivery-model comparisons.
+1. Update the workbook Event-level Findings formulas and monthly trend visualization to match the reviewed SQL financial bridge.
+2. Validate refreshed generator output and SQL results in PostgreSQL.
 3. Build Finance, Marketing and Logistics pages in Power BI from validated definitions.
 4. Publish dashboard screenshots, supported findings and limitations.
 
