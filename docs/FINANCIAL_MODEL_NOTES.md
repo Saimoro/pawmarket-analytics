@@ -10,7 +10,7 @@ v0.5.0 adds the Event-level Findings sheet. The original scenario P&L and the ev
 
 The workbook scenario moves from approximately $336.8k to $392.5k in net revenue (+16.5%), while operating margin moves from approximately 5.85% to 5.18% (−0.67 percentage points). These values are workbook calibration inputs.
 
-A separate seeded event-level dataset has now been generated for SQL practice. Its first run produces approximately +16.9% net revenue growth, −7.3% operating-profit growth and −0.52 percentage points of operating-margin movement. The detailed source model is not yet reconciled line by line to the workbook P&L; do not combine the two sets of figures as if they were one ledger.
+A separate seeded event-level dataset has now been generated for SQL practice. Its first run produces approximately +16.9% net revenue growth, −4.6% operating-profit growth and −0.49 percentage points of operating-margin movement. The detailed source model is not yet reconciled line by line to the workbook P&L; do not combine the two sets of figures as if they were one ledger.
 
 ## Revenue definitions
 
@@ -26,7 +26,7 @@ For event-level reporting, revenue is recognized on successful delivery. Orders 
 1. Net merchandise revenue less COGS = gross profit.
 2. Gross profit less payment processing, packaging, picking, delivery operating costs and incremental compensation = contribution before paid marketing.
 3. Contribution before paid marketing less paid acquisition spend = contribution after paid marketing.
-4. Contribution after paid marketing less fixed operating costs = operating profit in the v0.5.0 Event-level Findings bridge. CRM direct costs are tracked separately and are not deducted in this operating-profit definition.
+4. Contribution after paid marketing less fixed operating costs and CRM direct costs, plus restockable-return COGS credits, = operating profit under the event-level SQL definition.
 5. Operating margin = operating profit / total net revenue.
 
 ## Delivery cost
@@ -36,7 +36,7 @@ Delivery operating cost in the workbook is a percentage-of-revenue placeholder. 
 ## Refunds, returns and compensation
 
 - Refunds reduce the appropriate merchandise or shipping revenue component.
-- Returns are physical returned items. Restockable-return COGS credits are not included in the v0.5.0 Event-level Findings operating-profit bridge.
+- Returns are physical returned items. Restockable returned units generate a COGS credit in the month of the return event.
 - Incremental compensation is a separate customer-recovery cost.
 - Avoid double counting discounts, refunds or replacement COGS.
 
@@ -51,4 +51,4 @@ Delivery operating cost in the workbook is a percentage-of-revenue placeholder. 
 
 ## Reconciliation and limitations
 
-The scenario P&L and event-level dataset are separate synthetic layers. Use the workbook v0.5.0 definitions as the reference for published project metrics. SQL must reproduce those definitions. Do not describe scenario values as event-level results or vice versa.
+The scenario P&L and event-level dataset are separate synthetic layers. Use the reviewed SQL financial bridge as the reference for published event-level metrics; the workbook Event-level Findings sheet still requires a matching formula update. Do not describe scenario values as event-level results or vice versa.
