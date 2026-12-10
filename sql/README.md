@@ -43,6 +43,7 @@ ANALYZE;
 - Revenue is recognized on successful delivery. Merchandise and shipping refunds reduce their respective revenue components in refund-event month.
 - The operating-profit bridge includes restockable-return COGS credits and CRM direct costs. These are deducted/credited in the month of the return or CRM activity event, respectively.
 - Query 03 calculates paid first-touch CAC; it does not divide paid spend by all new customers.
+- Query 03 assigns a customer's acquisition month from the first successful delivery (`acquired_at`), while paid spend is grouped by calendar spend month. Orders delivered across a month boundary can therefore shift acquisition timing; interpret this as a monthly blended CAC proxy, not a click-to-purchase cohort CAC.
 - Query 04 calculates attributed ROAS. ROAS is not a profitability metric.
 - Query 05 calculates order-level contribution ROMI using its stated attribution and in-house payroll allocation assumptions. It is a separate campaign-economics view, not the monthly operating-profit bridge.
 - Query 06 reports cohort retention by cohort age. Customers without a successful delivered order have NULL `acquired_at` and are excluded from acquisition cohorts and paid CAC denominators.
