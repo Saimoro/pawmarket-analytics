@@ -241,6 +241,10 @@ def validate(t):
     checks=[]
     def add(name,passed,detail): checks.append({"check":name,"passed":bool(passed),"detail":str(detail)})
     add("orders PK unique",t["orders"].order_id.is_unique,len(t["orders"]))
+    order_dates=pd.to_datetime(t["orders"].order_datetime)
+    date_bounds=pd.DataFrame({"month":order_dates.dt.to_period("M"),"day":order_dates.dt.day,"month_end":order_dates.dt.days_in_month}).groupby("month").agg(first_day=("day","min"),last_day=("day","max"),month_end=("month_end","first"))
+    spans_full_month=len(date_bounds)==len(MONTHS) and date_bounds.first_day.eq(1).all() and date_bounds.last_day.eq(date_bounds.month_end).all()
+    add("orders span full calendar month",spans_full_month,f"{len(date_bounds)} months; first/last order dates checked")
     add("customers PK unique",t["customers"].customer_id.is_unique,len(t["customers"]))
     add("customers acquisition date nullable only without delivered order",t["customers"].loc[t["customers"].acquired_at.notna(),"acquired_at"].notna().all(),int(t["customers"].acquired_at.isna().sum()))
     add("order_items order FK",t["order_items"].order_id.isin(t["orders"].order_id).all(),len(t["order_items"]))
