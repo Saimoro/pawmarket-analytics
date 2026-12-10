@@ -8,11 +8,11 @@ PawMarket is a fictional online retailer of cat and dog supplies. This project i
 
 ## Project status
 
-> **Data refresh in progress:** the generator was corrected after an independent audit. Orders are now distributed across the full calendar month instead of days 1–21. The headline event-level figures below describe the previous generated run and must be treated as provisional until the refreshed CSVs and PostgreSQL results are regenerated and reconciled. Do not use the current CAC, ROAS or ROMI values as final.
+> **2025 event-level refresh completed:** the full-calendar-month generator was rerun with seed `20261209`. The output contains 15 linked source tables and 257,018 rows; all 22 data-quality checks pass. Q01 and Q12 are restricted to calendar year 2025. The reproducible calculation is in `scripts/refresh_findings.py`.
 
 **Current stage: first event-level data release and SQL analysis**
 
-The project now includes:
+The project includes:
 - A documented business case and metric definitions.
 - A reproducible synthetic source-data generator with a fixed seed.
 - 15 linked source tables covering customers, orders, items, deliveries, workforce, marketing, refunds, returns and costs.
@@ -20,42 +20,53 @@ The project now includes:
 - PostgreSQL analysis queries for financial performance, acquisition, retention and delivery.
 - A compact linked preview dataset in `data/sample/`.
 
-The current workbook is [PawMarket_Project_Kickoff_v0.5.0.xlsx](PawMarket_Project_Kickoff_v0.5.0.xlsx). Version 0.5.0 adds the **Event-level Findings** sheet. The original monthly P&L and dashboards are scenario prototypes; event-level findings come from the reproducible source tables. These are separate synthetic layers and must not be mixed.
+The workbook [PawMarket_Project_Kickoff_v0.5.0.xlsx](PawMarket_Project_Kickoff_v0.5.0.xlsx) contains the original scenario P&L and dashboards plus an Event-level Findings sheet. The scenario model and event-level source model are separate synthetic layers and must not be mixed. **The workbook's Event-level Findings sheet still needs to be refreshed against the calculations below.**
 
 ## Key Findings
 
-**The refreshed 2025 event-level run must be interpreted with a January boundary caveat.**
+**The event-level results show weakening quality of growth in the comparable periods.**
 
-The updated generator now creates orders throughout each calendar month. The first generated month still has a left-boundary effect: there are no December 2024 orders available to produce January 2025 deliveries, while January fixed operating costs are present. Therefore M01 is not a clean baseline for comparing the business with M12.
+The appropriate comparison is the average monthly result across February–September versus October–December 2025. It avoids using January 2025 as the baseline because the generated dataset has no December 2024 orders that could be delivered in January, while January fixed costs are present.
 
-The refreshed Q01 calculation, restricted to calendar year 2025, reports the following endpoint values:
-
-| Metric | M01 | M12 | Change |
+| Metric | Feb–Sep monthly average | Oct–Dec monthly average | Change |
 |---|---:|---:|---:|
-| Net revenue | $326.3k | $398.9k | **+22.2%** |
-| Operating profit | $4.4k | $10.9k | **+148%** |
-| Operating margin | 1.35% | 2.74% | **+1.39 pp** |
+| Net revenue | $367.6k | $383.5k | **+4.3%** |
+| Operating profit | $11.8k | $7.2k | **−39.1%** |
+| Operating margin | 3.18% | 1.83% | **−1.35 pp** |
+| Delivery operating cost | $42.1k | $48.3k | **+14.8%** |
+| On-time delivery rate | 85.66% | 78.62% | **−7.04 pp** |
 
-These endpoint deltas are arithmetic comparisons, not a reliable summary of the underlying operating trend. In particular, the unusually low M01 result is affected by the missing pre-period delivery pipeline. Do not use the M01-to-M12 profit or margin change as evidence that profitability improved over the year.
+Revenue increased between the comparable periods, but average monthly operating profit fell and operating margin contracted. At the same time, average delivery operating cost rose while on-time performance weakened. This is consistent with a deterioration in fulfillment economics and service quality, but it does not by itself prove that the delivery-model change caused the financial movement.
 
-**Use comparable periods for the business narrative.** The next valid comparison is the average monthly performance across February–September versus October–December 2025. That comparison must be calculated from the year-filtered Q01/Q12 output before making a claim about deterioration, recovery or the causes of margin movement. Until that calculation is documented, the project does not claim a definitive full-year direction for operating margin.
+**Endpoint values are shown for traceability, not as the main trend comparison.** Q01, restricted to calendar year 2025, reports:
 
-The refreshed dataset also creates deliveries in January 2026. Q01 and Q12 explicitly exclude dates outside 2025 so that the reporting year remains consistent and the 13th month cannot be mistaken for M12.
+| Metric | M01 | M12 | Endpoint change |
+|---|---:|---:|---:|
+| Net revenue | $326.3k | $398.9k | +22.2% |
+| Operating profit | $4.4k | $10.9k | +148.2% |
+| Operating margin | 1.35% | 2.74% | +1.39 pp |
+| Delivery operating cost | $36.7k | $49.8k | +35.8% |
+
+The M01-to-M12 profit and margin changes are not reliable summaries of the full-year trend. January's missing pre-period delivery pipeline depresses its baseline, and the monthly path is not smooth: operating profit reaches $1.4k in November before rising to $10.9k in December.
+
+Q12 reports on-time delivery by **dispatch month**. The rate moves from 88.26% in M01 to 77.56% in M12, a 10.69 percentage-point decline. Its month basis is dispatch date, whereas Q01 revenue is assigned to successful-delivery month.
+
+The refreshed dataset also contains deliveries in January 2026. Q01 and Q12 explicitly exclude dates outside 2025 so the 13th month cannot be mistaken for M12.
 
 ## Business Conclusion
 
-The refreshed event-level dataset is not yet ready for a definitive year-over-year narrative. The January boundary effect makes M01 an unsuitable baseline, and the previous README statements about a −4.6% operating-profit change and −0.49 percentage-point margin movement are superseded.
+The strongest supported conclusion is not that revenue declined. Revenue grew by 4.3% between the comparable periods, while average monthly operating profit declined by 39.1% and operating margin fell by 1.35 percentage points. Delivery operating cost rose by 14.8% and on-time performance fell by 7.04 percentage points.
 
-The analysis should focus on comparable full months. Calculate February–September averages and compare them with October–December averages for net revenue, operating profit, operating margin, delivery cost and on-time performance. Then inspect the monthly bridge to identify which cost or revenue components explain any observed change. Until those figures are recalculated from the refreshed 2025-only SQL output, avoid claiming that fulfillment caused a margin decline or that the business experienced a smooth year-long trend.
+The next analytical step is to explain the change through the monthly financial bridge and delivery-model segmentation. The association between higher delivery cost, weaker on-time performance and the in-house delivery mix is a useful investigation lead, not proof of causation. Product/customer mix, returns, compensation, marketing and fixed costs remain relevant alternative contributors.
 
-Paid Search and Paid Social previously showed negative contribution-based ROMI despite positive ROAS. That conclusion should be retained only after the refreshed campaign-level outputs are rechecked; ROAS measures attributed revenue efficiency, not profitability.
+Campaign profitability is not included in the conclusion until refreshed campaign-level ROAS and contribution-ROMI outputs are rechecked. ROAS measures attributed revenue efficiency, not profitability.
 
 *All companies, customers, transactions and business results in this case are fictional and synthetic.*
 
 ## Analytical guardrails
 
 - Revenue is recognized on successful delivery (`deliveries.actual_datetime`).
-- Orders are counted by order-created date; revenue by successful-delivery date; delivery operations by dispatch/completion dates.
+- Orders are counted by order-created date; revenue by successful-delivery date; delivery operations by their event timestamps.
 - Sales tax is excluded from revenue.
 - Paid CAC uses paid first-touch customers only, not all new customers.
 - ROAS is attributed revenue efficiency, not profitability.
@@ -73,9 +84,10 @@ Requirements: Python 3.10+.
 ```bash
 pip install -r requirements.txt
 python scripts/generate_data.py --output-dir data/generated --seed 20261209
+python scripts/refresh_findings.py
 ```
 
-The generator writes 15 CSV source tables plus `qa_checks.csv`. The checked-in `data/sample/` files are a small preview for browsing the schema; they are not the full dataset used for the headline findings.
+The generator writes 15 CSV source tables plus `qa_checks.csv`. The findings refresh writes `artifacts/findings_2025.json`, including monthly Q01/Q12 metrics and the comparable-period averages. The checked-in `data/sample/` files are a small preview for browsing the schema; they are not the full dataset used for the headline findings.
 
 Run the SQL in PostgreSQL after loading the generated CSVs into tables with the same names:
 
@@ -89,10 +101,10 @@ Run the SQL in PostgreSQL after loading the generated CSVs into tables with the 
 
 ## Roadmap
 
-1. Build Finance, Marketing and Logistics pages in Power BI from the validated event-level model.
-2. Add category-level unit economics only after category-specific cost assumptions are modeled.
-3. Extend delivery analysis with geography and capacity segmentation.
-4. Publish dashboard screenshots and refine findings and recommendations.
+1. Refresh the workbook Event-level Findings sheet and reconcile its figures to the 2025 event-level calculation.
+2. Recheck campaign-level ROAS and contribution-based ROMI on the refreshed data.
+3. Build Finance, Marketing and Logistics pages in Power BI from the validated event-level model.
+4. Extend delivery analysis with geography and capacity segmentation.
 
 ---
 
