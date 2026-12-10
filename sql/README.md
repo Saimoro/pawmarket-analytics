@@ -51,7 +51,7 @@ ANALYZE;
 - Query 08 excludes cancelled-before-dispatch orders from the dispatched-order denominator.
 - Query 09 reports courier productivity and payroll metrics.
 - Query 10 keeps third-party fees separate from in-house payroll.
-- Queries 01 and 12 restrict the reporting output to calendar year 2025 (`month_start >= DATE '2025-01-01' AND month_start < DATE '2026-01-01')). This excludes January 2026 deliveries that can appear because delivery events cross the generated order-year boundary.
+- Queries 01 and 12 restrict the reporting output to calendar year 2025 (`month_start >= DATE '2025-01-01' AND month_start < DATE '2026-01-01'). This excludes January 2026 deliveries that can appear because delivery events cross the generated order-year boundary.
 - January 2025 has a left-boundary effect because no December 2024 orders exist in the generated dataset. Avoid using M01 as an unqualified baseline; compare complete-month averages such as February–September versus October–December when describing the operating trend.
 - The refreshed comparable-period results are: average monthly net revenue $367.6k → $383.5k (+4.3%); operating profit $11.8k → $7.2k (−39.1%); operating margin 3.18% → 1.83% (−1.35 pp); delivery operating cost $42.1k → $48.3k (+14.8%); on-time delivery 85.66% → 78.62% (−7.04 pp).
 - Q01 financials are grouped by successful-delivery month. Q12 on-time performance is grouped by dispatch month; the month basis differs.
@@ -59,4 +59,4 @@ ANALYZE;
 
 ## Validation boundary
 
-The 2025 findings refresh uses the same event generator and reproduces the financial and SLA definitions of Q01/Q12. The GitHub Actions workflow runs the generator tests, CLI generation and findings refresh, then archives the JSON output. A full numerical re-execution of all 13 SQL statements against PostgreSQL remains a separate validation step. The operating-profit bridge must reconcile to the canonical metric definitions in the workbook, including restockable-return COGS credits and CRM direct costs.
+The GitHub Actions workflow runs the generator tests, generates the full seed dataset, loads all 15 tables into PostgreSQL 16.2, and executes all 13 SQL statements with error-on-failure enabled. The run completed successfully. Q01 M01/M12 financial values and all 12 Q12 monthly trend rows were checked against the reproducible `scripts/refresh_findings.py` output. The workbook Event-level Findings sheet still needs to be refreshed from these validated results.
