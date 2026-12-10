@@ -1,7 +1,9 @@
 -- PawMarket Analytics | PostgreSQL 15+
 -- Run the file in one session: Query 01 creates TEMP VIEW monthly_financials,
 -- which Query 12 reuses. Aggregate one-to-many facts before joining.
--- Revenue is recognized on successful delivery. Refunds/returns use event month.
+-- Revenue is recognized on successful delivery. Refunds use event month.
+-- Financial bridge follows the Excel v0.5.0 Event-level Findings definition:
+-- restockable-return COGS credits and CRM direct costs are excluded from operating profit.
 
 -- 01. Monthly financial bridge: revenue, contribution and operating profit.
 CREATE TEMP VIEW monthly_financials AS
@@ -31,12 +33,6 @@ refunds_m AS (
          SUM(refund_amount_usd) FILTER(WHERE refund_component='shipping') shipping_refunds
   FROM refunds GROUP BY 1
 ),
-returns_m AS (
-  SELECT date_trunc('month',r.return_datetime)::date month_start,
-         SUM(r.quantity_returned*oi.unit_cost_at_sale_usd) restockable_cogs_credit
-  FROM returns r JOIN order_items oi USING(order_item_id)
-  WHERE r.restockable_flag GROUP BY 1
-),
 delivery_m AS (
   SELECT date_trunc('month',dispatched_datetime)::date month_start,
          SUM(third_party_fee_usd+other_direct_delivery_cost_usd) direct_delivery_cost
@@ -54,31 +50,24 @@ paid_m AS (
   SELECT date_trunc('month',date)::date month_start,SUM(spend_usd) paid_media_spend
   FROM marketing_spend GROUP BY 1
 ),
-crm_m AS (
-  SELECT date_trunc('month',date)::date month_start,SUM(direct_cost_usd) crm_direct_cost
-  FROM crm_activity GROUP BY 1
-),
 fixed_m AS (
   SELECT month_start,SUM(cost_amount_usd) fixed_operating_cost FROM fixed_costs GROUP BY 1
 )
 SELECT s.month_start,
        s.gross_sales-s.discounts-COALESCE(r.merchandise_refunds,0) net_merchandise_revenue,
        s.shipping_fees-COALESCE(r.shipping_refunds,0) net_shipping_revenue,
-       s.gross_cogs-COALESCE(rt.restockable_cogs_credit,0) cogs,
+       s.gross_cogs cogs,
        s.payment_fees,s.packaging_costs,s.picking_costs,
        COALESCE(d.direct_delivery_cost,0)+COALESCE(p.courier_payroll,0) delivery_cost,
        COALESCE(c.compensation_cost,0) compensation_cost,
        COALESCE(pm.paid_media_spend,0) paid_media_spend,
-       COALESCE(crm.crm_direct_cost,0) crm_direct_cost,
        COALESCE(f.fixed_operating_cost,0) fixed_operating_cost
 FROM sales s
 LEFT JOIN refunds_m r USING(month_start)
-LEFT JOIN returns_m rt USING(month_start)
 LEFT JOIN delivery_m d USING(month_start)
 LEFT JOIN payroll_m p USING(month_start)
 LEFT JOIN comp_m c USING(month_start)
 LEFT JOIN paid_m pm USING(month_start)
-LEFT JOIN crm_m crm USING(month_start)
 LEFT JOIN fixed_m f USING(month_start);
 
 SELECT month_start,net_merchandise_revenue,net_shipping_revenue,
@@ -90,12 +79,12 @@ SELECT month_start,net_merchandise_revenue,net_shipping_revenue,
        paid_media_spend,
        net_merchandise_revenue+net_shipping_revenue-cogs-payment_fees-packaging_costs
          -picking_costs-delivery_cost-compensation_cost-paid_media_spend contribution_after_paid_marketing,
-       crm_direct_cost,fixed_operating_cost,
+       fixed_operating_cost,
        net_merchandise_revenue+net_shipping_revenue-cogs-payment_fees-packaging_costs
-         -picking_costs-delivery_cost-compensation_cost-paid_media_spend-crm_direct_cost
+         -picking_costs-delivery_cost-compensation_cost-paid_media_spend
          -fixed_operating_cost operating_profit,
        (net_merchandise_revenue+net_shipping_revenue-cogs-payment_fees-packaging_costs
-         -picking_costs-delivery_cost-compensation_cost-paid_media_spend-crm_direct_cost
+         -picking_costs-delivery_cost-compensation_cost-paid_media_spend
          -fixed_operating_cost)/NULLIF(net_merchandise_revenue+net_shipping_revenue,0) operating_margin
 FROM monthly_financials ORDER BY month_start;
 
@@ -328,7 +317,7 @@ trend AS (
   SELECT f.month_start,f.net_merchandise_revenue+f.net_shipping_revenue net_revenue,
          (f.net_merchandise_revenue+f.net_shipping_revenue-f.cogs-f.payment_fees-f.packaging_costs
           -f.picking_costs-f.delivery_cost-f.compensation_cost-f.paid_media_spend
-          -f.crm_direct_cost-f.fixed_operating_cost)
+          -f.fixed_operating_cost)
           /NULLIF(f.net_merchandise_revenue+f.net_shipping_revenue,0) operating_margin,
          f.delivery_cost,s.on_time_rate
   FROM monthly_financials f LEFT JOIN sla s USING(month_start)
