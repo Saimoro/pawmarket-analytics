@@ -2,8 +2,7 @@
 -- Run the file in one session: Query 01 creates TEMP VIEW monthly_financials,
 -- which Query 12 reuses. Aggregate one-to-many facts before joining.
 -- Revenue is recognized on successful delivery. Refunds use event month.
--- Financial bridge follows the Excel v0.5.0 Event-level Findings definition:
--- restockable-return COGS credits and CRM direct costs are excluded from operating profit.
+-- Operating-profit bridge includes restockable-return COGS credits and CRM direct costs.
 
 -- 01. Monthly financial bridge: revenue, contribution and operating profit.
 CREATE TEMP VIEW monthly_financials AS
@@ -33,6 +32,16 @@ refunds_m AS (
          SUM(refund_amount_usd) FILTER(WHERE refund_component='shipping') shipping_refunds
   FROM refunds GROUP BY 1
 ),
+returns_m AS (
+  SELECT date_trunc('month',r.return_datetime)::date month_start,
+         SUM(r.quantity_returned*oi.unit_cost_at_sale_usd) return_cogs_credit
+  FROM returns r JOIN order_items oi USING(order_item_id)
+  WHERE r.restockable_flag GROUP BY 1
+),
+crm_m AS (
+  SELECT date_trunc('month',date)::date month_start,SUM(direct_cost_usd) crm_direct_cost
+  FROM crm_activity GROUP BY 1
+),
 delivery_m AS (
   SELECT date_trunc('month',dispatched_datetime)::date month_start,
          SUM(third_party_fee_usd+other_direct_delivery_cost_usd) direct_delivery_cost
@@ -56,14 +65,17 @@ fixed_m AS (
 SELECT s.month_start,
        s.gross_sales-s.discounts-COALESCE(r.merchandise_refunds,0) net_merchandise_revenue,
        s.shipping_fees-COALESCE(r.shipping_refunds,0) net_shipping_revenue,
-       s.gross_cogs cogs,
+       s.gross_cogs-COALESCE(rt.return_cogs_credit,0) cogs,
        s.payment_fees,s.packaging_costs,s.picking_costs,
        COALESCE(d.direct_delivery_cost,0)+COALESCE(p.courier_payroll,0) delivery_cost,
        COALESCE(c.compensation_cost,0) compensation_cost,
        COALESCE(pm.paid_media_spend,0) paid_media_spend,
-       COALESCE(f.fixed_operating_cost,0) fixed_operating_cost
+       COALESCE(f.fixed_operating_cost,0) fixed_operating_cost,
+       COALESCE(cr.crm_direct_cost,0) crm_direct_cost
 FROM sales s
 LEFT JOIN refunds_m r USING(month_start)
+LEFT JOIN returns_m rt USING(month_start)
+LEFT JOIN crm_m cr USING(month_start)
 LEFT JOIN delivery_m d USING(month_start)
 LEFT JOIN payroll_m p USING(month_start)
 LEFT JOIN comp_m c USING(month_start)
@@ -79,13 +91,13 @@ SELECT month_start,net_merchandise_revenue,net_shipping_revenue,
        paid_media_spend,
        net_merchandise_revenue+net_shipping_revenue-cogs-payment_fees-packaging_costs
          -picking_costs-delivery_cost-compensation_cost-paid_media_spend contribution_after_paid_marketing,
-       fixed_operating_cost,
+       fixed_operating_cost,crm_direct_cost,
        net_merchandise_revenue+net_shipping_revenue-cogs-payment_fees-packaging_costs
          -picking_costs-delivery_cost-compensation_cost-paid_media_spend
-         -fixed_operating_cost operating_profit,
+         -fixed_operating_cost-crm_direct_cost operating_profit,
        (net_merchandise_revenue+net_shipping_revenue-cogs-payment_fees-packaging_costs
          -picking_costs-delivery_cost-compensation_cost-paid_media_spend
-         -fixed_operating_cost)/NULLIF(net_merchandise_revenue+net_shipping_revenue,0) operating_margin
+         -fixed_operating_cost-crm_direct_cost)/NULLIF(net_merchandise_revenue+net_shipping_revenue,0) operating_margin
 FROM monthly_financials ORDER BY month_start;
 
 
@@ -111,7 +123,7 @@ WITH customers_m AS (
          acquisition_campaign_id campaign_id,first_touch_channel channel,
          COUNT(DISTINCT customer_id) new_paid_customers
   FROM customers
-  WHERE first_touch_channel IN('Paid Search','Paid Social','Affiliate','Display')
+  WHERE acquired_at IS NOT NULL AND first_touch_channel IN('Paid Search','Paid Social','Affiliate','Display')
   GROUP BY 1,2,3
 ),
 spend_m AS (
@@ -203,7 +215,7 @@ ORDER BY contribution_romi DESC;
 
 -- 06. Monthly cohort retention by cohort age; immature cohort months remain absent.
 WITH cohorts AS (
-  SELECT customer_id,date_trunc('month',acquired_at)::date cohort_month FROM customers
+  SELECT customer_id,date_trunc('month',acquired_at)::date cohort_month FROM customers WHERE acquired_at IS NOT NULL
 ),
 purchases AS (
   SELECT DISTINCT o.customer_id,date_trunc('month',d.actual_datetime)::date purchase_month
@@ -227,7 +239,7 @@ WHERE a.age_month BETWEEN 0 AND 11 ORDER BY 1,2;
 -- 07. 90-day repeat purchase rate; include only customers with a full follow-up window.
 WITH eligible AS (
   SELECT customer_id,acquired_at FROM customers
-  WHERE acquired_at::date<=DATE '2026-01-01'-INTERVAL '90 days'
+  WHERE acquired_at IS NOT NULL AND acquired_at::date<=DATE '2026-01-01'-INTERVAL '90 days'
 ),
 repeaters AS (
   SELECT DISTINCT e.customer_id
@@ -317,7 +329,7 @@ trend AS (
   SELECT f.month_start,f.net_merchandise_revenue+f.net_shipping_revenue net_revenue,
          (f.net_merchandise_revenue+f.net_shipping_revenue-f.cogs-f.payment_fees-f.packaging_costs
           -f.picking_costs-f.delivery_cost-f.compensation_cost-f.paid_media_spend
-          -f.fixed_operating_cost)
+          -f.fixed_operating_cost-f.crm_direct_cost)
           /NULLIF(f.net_merchandise_revenue+f.net_shipping_revenue,0) operating_margin,
          f.delivery_cost,s.on_time_rate
   FROM monthly_financials f LEFT JOIN sla s USING(month_start)
